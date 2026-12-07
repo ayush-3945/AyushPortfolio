@@ -1,5 +1,6 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
+import { renderTextWithLinks } from '../utils/renderTextWithLinks';
 
 export default function ExperienceSection() {
   const { experience } = portfolioData;
@@ -45,9 +46,11 @@ export default function ExperienceSection() {
                   <div className="text-xs sm:text-sm font-mono-code text-white/70 tracking-wider font-semibold">
                     {exp.period}
                   </div>
-                  <div className="text-[10px] font-mono-code text-white/35 tracking-widest uppercase">
-                    {exp.location}
-                  </div>
+                  {exp.location && (
+                    <div className="text-[10px] font-mono-code text-white/35 tracking-widest uppercase">
+                      {exp.location}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -58,7 +61,7 @@ export default function ExperienceSection() {
 
               {/* 2-line clean impact description */}
               <p className="text-white/65 text-xs sm:text-sm leading-relaxed max-w-4xl pt-1">
-                {exp.description}
+                {renderTextWithLinks(exp.description, exp.links)}
               </p>
 
               {/* Monospace tech tag list */}

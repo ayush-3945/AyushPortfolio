@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { portfolioData } from '../data/portfolioData';
-import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import XIcon from './XIcon';
 
 export default function Footer({ onScrollTo, onToggleWindow }) {
   const techStack = [
@@ -18,7 +19,11 @@ export default function Footer({ onScrollTo, onToggleWindow }) {
     setActiveIcon(id);
     setTimeout(() => {
       setActiveIcon(null);
-      window.open(url, id === 'mail' ? '_self' : '_blank');
+      if (id === 'mail') {
+        window.open(url, '_self');
+      } else {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
     }, 400); // 400ms for animation
   };
 
@@ -99,7 +104,7 @@ export default function Footer({ onScrollTo, onToggleWindow }) {
                 { id: 'hero', label: '00 home' },
                 { id: 'projects', label: '01 projects' },
                 { id: 'stack', label: '02 stack' },
-                { id: 'activity', label: '03 logs' },
+                { id: 'activity', label: '03 activity' },
                 { id: 'article', label: '04 blog' },
                 { id: 'contact', label: '05 contact' }
               ].map((link) => (
@@ -121,17 +126,21 @@ export default function Footer({ onScrollTo, onToggleWindow }) {
             </h3>
             <div className="flex gap-3 mb-6">
               {[
-                { id: 'github', icon: Github, url: portfolioData.personal.github },
-                { id: 'linkedin', icon: Linkedin, url: portfolioData.personal.linkedin },
-                { id: 'twitter', icon: Twitter, url: portfolioData.personal.twitter },
-                { id: 'mail', icon: Mail, url: `mailto:${portfolioData.personal.email}` }
+                { id: 'github', label: 'GitHub', icon: Github, url: portfolioData.personal.github },
+                { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, url: portfolioData.personal.linkedin },
+                { id: 'x', label: 'X', icon: XIcon, url: portfolioData.personal.twitter },
+                { id: 'mail', label: 'Email', icon: Mail, url: `mailto:${portfolioData.personal.email}` }
               ].map((item) => {
                 const IconComponent = item.icon;
                 const isActive = activeIcon === item.id;
+                const isExternal = item.id !== 'mail';
                 return (
                   <a 
                     key={item.id}
-                    href={item.url} 
+                    href={item.url}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    aria-label={item.label}
                     onClick={(e) => handleSocialClick(e, item.id, item.url)}
                     className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-all duration-300 ${
                       isActive 

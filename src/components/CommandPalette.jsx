@@ -21,21 +21,94 @@ export default function CommandPalette({ isOpen, onClose, onSelectAction }) {
   if (!isOpen) return null;
 
   const actions = [
-    { label: 'Launch Hacker Terminal (>_)', icon: '💻', category: 'Terminal', action: () => onSelectAction('terminal') },
-    { label: 'View Flagship Project: CoalDarpan', icon: '🏛️', category: 'Projects', action: () => onSelectAction('projects') },
-    { label: 'View AI Interview Agent', icon: '🎙️', category: 'Projects', action: () => onSelectAction('projects') },
-    { label: 'Open Tech Stack Matrix', icon: '🧠', category: 'Skills', action: () => onSelectAction('stack') },
-    { label: 'View Experience & Education', icon: '💼', category: 'Experience', action: () => onSelectAction('experience') },
-    { label: 'Send Message / Get In Touch', icon: '✉️', category: 'Contact', action: () => onSelectAction('contact') },
-    { label: 'Download Resume PDF', icon: '📄', category: 'Resume', action: () => window.open(portfolioData.personal.resumeUrl, '_blank') },
-    { label: 'View Live GitHub Commits (@ayush-3945)', icon: '🐙', category: 'Social', action: () => onSelectAction('github') },
-    { label: 'Open LinkedIn Profile', icon: '💼', category: 'Social', action: () => window.open(portfolioData.personal.linkedin, '_blank') },
+    {
+      label: 'Open Terminal',
+      icon: '💻',
+      category: 'Terminal',
+      keywords: ['terminal', 'shell', 'zsh', 'cli', 'command', 'console'],
+      action: () => onSelectAction('terminal')
+    },
+    {
+      label: 'Download Resume',
+      icon: '📄',
+      category: 'Resume',
+      keywords: ['cv', 'resume', 'pdf', 'download'],
+      action: () => window.open(portfolioData.personal.resumeUrl, '_blank')
+    },
+    {
+      label: 'Get in Touch',
+      icon: '✉️',
+      category: 'Contact',
+      keywords: ['contact', 'email', 'message', 'hire', 'touch', 'internship'],
+      action: () => onSelectAction('contact')
+    },
+    {
+      label: 'Recent Commits',
+      icon: '🐙',
+      category: 'GitHub',
+      keywords: ['github', 'commits', 'activity', 'feed', 'repos', 'git'],
+      action: () => onSelectAction('github')
+    },
+    {
+      label: 'Writing',
+      icon: '📖',
+      category: 'Article',
+      keywords: ['writing', 'blog', 'article', 'essay', 'coaldarpan'],
+      action: () => onSelectAction('article')
+    },
+    {
+      label: 'Open Tech Stack',
+      icon: '🧠',
+      category: 'Skills',
+      keywords: ['tech', 'stack', 'skills', 'tools', 'languages', 'frameworks'],
+      action: () => onSelectAction('stack')
+    },
+    {
+      label: 'View Flagship Project: CoalDarpan',
+      icon: '🏛️',
+      category: 'Projects',
+      keywords: ['coaldarpan', 'pwa', 'sih', 'hackathon', 'projects', 'builds'],
+      action: () => onSelectAction('projects')
+    },
+    {
+      label: 'View Project: Aptly.AI',
+      icon: '⚡',
+      category: 'Projects',
+      keywords: ['aptly', 'ats', 'ai', 'gemini', 'projects', 'builds'],
+      action: () => onSelectAction('projects')
+    },
+    {
+      label: 'View Project: Cartify',
+      icon: '🛍️',
+      category: 'Projects',
+      keywords: ['cartify', 'ecommerce', 'mern', 'shop', 'projects', 'builds'],
+      action: () => onSelectAction('projects')
+    },
+    {
+      label: 'View Experience & Education',
+      icon: '💼',
+      category: 'Experience',
+      keywords: ['experience', 'education', 'ibm', 'abes', 'codechef', 'college'],
+      action: () => onSelectAction('experience')
+    },
+    {
+      label: 'Open LinkedIn Profile',
+      icon: '💼',
+      category: 'Social',
+      keywords: ['linkedin', 'social', 'profile'],
+      action: () => window.open(portfolioData.personal.linkedin, '_blank', 'noopener,noreferrer')
+    },
   ];
 
-  const filtered = actions.filter((a) =>
-    a.label.toLowerCase().includes(query.toLowerCase()) ||
-    a.category.toLowerCase().includes(query.toLowerCase())
-  );
+  const normalizedQuery = query.trim().toLowerCase();
+  const filtered = actions.filter((a) => {
+    if (!normalizedQuery) return true;
+    return (
+      a.label.toLowerCase().includes(normalizedQuery) ||
+      a.category.toLowerCase().includes(normalizedQuery) ||
+      a.keywords?.some((kw) => kw.toLowerCase().includes(normalizedQuery))
+    );
+  });
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/80 backdrop-blur-md animate-fadeIn">

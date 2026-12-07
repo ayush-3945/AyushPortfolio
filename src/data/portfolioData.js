@@ -8,8 +8,8 @@ export const portfolioData = {
     email: "ayushpandey23042006@gmail.com",
     web3FormsKey: "731fe9d4-4680-4740-98c3-132ccd3d28ed",
     github: "https://github.com/ayush-3945",
-    linkedin: "https://linkedin.com/in/ayush-kumar-pandey-a6880532b",
-    twitter: "https://twitter.com/PandeyAyush2304",
+    linkedin: "https://www.linkedin.com/in/ayush-kumar-pandey-a6880532b",
+    twitter: "https://x.com/PandeyAyush2304",
     resumeUrl: "/Ayush_CV.pdf"
   },
 
@@ -66,72 +66,81 @@ export const portfolioData = {
 
   projects: [
     {
-      id: "cartify",
-      title: "Cartify",
-      subtitle: "Production-Ready Full-Stack MERN E-Commerce Platform",
-      badge: "MERN E-Commerce",
+      id: "coal-darpan",
+      icon: "🏛️",
+      title: "CoalDarpan",
+      subtitle: "Smart Issue Routing PWA",
+      badge: "COAL MINING COMPLIANCE PWA",
       year: "2026",
       featured: true,
-      description: "A high-performance, feature-packed e-commerce web application featuring 520+ products catalog across 20 categories, real-time admin analytics, dynamic promo code engine, and downloadable tax invoices.",
-      techStack: ["React 18", "Redux Toolkit", "Node.js", "Express", "MongoDB Atlas", "Material-UI", "Framer Motion", "JWT"],
-      liveUrl: "https://cartify-mern-ruddy.vercel.app",
-      githubUrl: "https://github.com/ayush-3945/cartify-mern"
+      image: "", // Optional screenshot path, e.g. "./projects/coaldarpan.png"
+      description: "Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: I built the AI triage, real-time alerts, offline sync and auth.",
+      techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Tailwind CSS", "Gemini", "JWT", "PWA"],
+      liveUrl: "https://coaldarpan.vercel.app",
+      githubUrl: "https://github.com/ayush-3945/ai-smart-issue-routing"
     },
     {
       id: "aptly-ai",
+      icon: "⚡",
       title: "Aptly.AI",
       subtitle: "Clinical Talent Intelligence & ATS Platform",
-      badge: "AI-Native ATS",
+      badge: "AI-ASSISTED ATS",
       year: "2026",
       featured: true,
-      description: "An AI-native talent intelligence & ATS platform that automates hiring with semantic resume-to-job matching, real-time JD quality scoring with bias detection, interactive pipeline tracking, and dynamic interview kit generation.",
-      techStack: ["React 19", "Node.js", "Express", "MongoDB", "Gemini 2.5 Flash API", "JWT", "Vanilla CSS"],
+      image: "", // Optional screenshot path, e.g. "./projects/aptly.png"
+      description: "Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.",
+      techStack: ["React 19", "Node.js", "Express", "MongoDB", "Gemini 2.5 Flash", "JWT", "Vanilla CSS"],
       liveUrl: "https://aptly-zeta.vercel.app",
       githubUrl: "https://github.com/ayush-3945/Aptly"
     },
     {
-      id: "interview-agent",
-      title: "AI Interview Agent",
-      subtitle: "Real-Time Voice Mock Interview Simulator",
-      badge: "Multimodal AI Tool",
+      id: "cartify",
+      icon: "🛍️",
+      title: "Cartify",
+      subtitle: "Full-Stack MERN E-Commerce Platform",
+      badge: "E-COMMERCE · MERN",
       year: "2026",
       featured: true,
-      description: "Interactive mock interview simulator conducting real-time technical rounds with dynamic role-based question generation across custom difficulty presets using Gemini AI prompt chains. Integrated Web Speech API for real-time voice-to-text response capturing and instant automated evaluation scoring.",
-      techStack: ["React.js", "Node.js", "Web Speech API", "Google Gemini AI", "Tailwind CSS", "Vite"],
-      liveUrl: "https://github.com/ayush-3945/AI-Interview-Agent",
-      githubUrl: "https://github.com/ayush-3945/AI-Interview-Agent"
-    },
-    {
-      id: "coal-darpan",
-      title: "CoalDarpan",
-      subtitle: "Smart Issue Routing PWA",
-      year: "2026",
-      featured: true,
-      description: "A digital governance and issue routing Progressive Web App built during a national hackathon to digitize offline processes. Features role-based dashboards, real-time notifications via WebSockets, JWT-based authentication, and AI-powered categorization using Google Gemini for image analysis. Supports offline capabilities with PWA architecture.",
-      techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Tailwind CSS", "Google Gemini", "JWT", "PWA"],
-      liveUrl: "https://coaldarpan.vercel.app",
-      githubUrl: "https://github.com/ayush-3945/ai-smart-issue-routing"
+      image: "", // Optional screenshot path, e.g. "./projects/cartify.png"
+      description: "Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.",
+      techStack: ["React", "Redux Toolkit", "Node.js", "Express", "MongoDB", "JWT", "MUI"],
+      liveUrl: "https://cartify-mern-ruddy.vercel.app",
+      githubUrl: "https://github.com/ayush-3945/cartify-mern"
     }
   ],
 
   experience: [
     {
-      company: "Freelance & Open Source",
-      role: "Full Stack & AI Systems Engineer",
-      period: "CURRENT",
-      location: "REMOTE",
-      isLive: true,
-      description: "Delivering end-to-end production web applications and autonomous AI systems. Architecting real-time WebSocket pipelines, Gemini AI prompt workflows, and resilient cloud backend architectures.",
-      skills: ["REACT 19", "NODE.JS", "EXPRESS", "MONGODB", "GEMINI AI", "SOCKET.IO", "PWA"]
+      company: "Independent Projects",
+      role: "Full-stack developer, personal and team projects",
+      period: "2026",
+      location: "",
+      isLive: false,
+      description: "Built and deployed CoalDarpan (offline-first PWA for coal-mine compliance), Aptly.AI (AI-assisted ATS) and Cartify (MERN e-commerce).",
+      links: [
+        { label: "CoalDarpan", url: "https://coaldarpan.vercel.app" },
+        { label: "Aptly.AI", url: "https://aptly-zeta.vercel.app" },
+        { label: "Cartify", url: "https://cartify-mern-ruddy.vercel.app" }
+      ],
+      skills: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Socket.io"]
     },
     {
-      company: "IBM PBEL",
-      role: "Web & Mobile Development Intern",
-      period: "'25",
-      location: "REMOTE",
+      company: "CodeChef ABESEC Chapter",
+      role: "PR & Outreach",
+      period: "Oct 2025 - Aug 2026",
+      location: "GHAZIABAD, IN",
       isLive: false,
-      description: "Completed comprehensive enterprise web architecture training with distinction. Gained hands-on proficiency in scalable RESTful API design, database schemas, and microservice patterns.",
-      skills: ["JAVASCRIPT", "FULL STACK ARCHITECTURE", "REST APIS", "SYSTEM DESIGN"]
+      description: "PR & Outreach, Technical Community.",
+      skills: ["PR & Outreach", "Technical Community"]
+    },
+    {
+      company: "IBM PBEL, Web & Mobile Development",
+      role: "[Virtual internship / Training program]",
+      period: "'25",
+      location: "",
+      isLive: false,
+      description: "Completed training in web development, RESTful APIs and databases.",
+      skills: ["JavaScript", "REST APIs", "Databases"]
     },
     {
       company: "ABES Engineering College",

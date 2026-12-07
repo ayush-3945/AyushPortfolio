@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Mail, MapPin, Send, CheckCircle2, Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, Github, Linkedin } from 'lucide-react';
+import XIcon from '../components/XIcon';
 
 export default function ContactSection() {
   const { personal } = portfolioData;
@@ -184,7 +185,8 @@ export default function ContactSection() {
               <a
                 href={personal.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] transition-all flex items-center justify-center"
               >
                 <Github size={18} />
@@ -192,7 +194,8 @@ export default function ContactSection() {
               <a
                 href={personal.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] transition-all flex items-center justify-center"
               >
                 <Linkedin size={18} />
@@ -200,10 +203,11 @@ export default function ContactSection() {
               <a
                 href={personal.twitter}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="X"
                 className="p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] transition-all flex items-center justify-center"
               >
-                <Twitter size={18} />
+                <XIcon size={18} />
               </a>
             </div>
           </div>

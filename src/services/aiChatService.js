@@ -78,9 +78,6 @@ export async function sendChatMessage(userMessage, conversationHistory = []) {
 function getLocalSmartAnswer(userQuery) {
   const q = userQuery.toLowerCase();
 
-  if (q.includes('cartify') || q.includes('ecommerce') || q.includes('e-commerce') || q.includes('shop')) {
-    return "**Cartify** is my production-ready full-stack MERN e-commerce platform! It features a 520+ products catalog across 20 categories with sub-second multi-attribute filtering, JWT auth with HTTP-only cookies, an interactive promotional coupon engine, instant tax invoice PDF downloads, and a real-time admin sales analytics dashboard powered by MongoDB aggregations. Check it out live at [cartify-mern-ruddy.vercel.app](https://cartify-mern-ruddy.vercel.app) or on GitHub at [github.com/ayush-3945/cartify-mern](https://github.com/ayush-3945/cartify-mern)!";
-  }
   if (q.includes('aptly') || q.includes('ats') || q.includes('talent')) {
     return "**Aptly.AI** is my AI-native clinical talent intelligence & ATS platform! It automates hiring with semantic resume-to-job matching, real-time JD quality scoring with bias detection, interactive Kanban pipeline tracking, and dynamic interview kit generation using Gemini 2.5 Flash API! Check out the repo at [github.com/ayush-3945/Aptly](https://github.com/ayush-3945/Aptly)!";
   }
@@ -90,8 +87,8 @@ function getLocalSmartAnswer(userQuery) {
   if (q.includes('coaldarpan') || q.includes('coal')) {
     return "I built **CoalDarpan** during a national hackathon! It's a smart hazard-response PWA featuring Google Gemini AI for image hazard analysis, sub-50ms WebSocket alert sync, and role-based JWT dashboards. Check it out at [coaldarpan.vercel.app](https://coaldarpan.vercel.app)!";
   }
-  if (q.includes('interview') || q.includes('agent') || q.includes('mock')) {
-    return "My **AI Interview Agent** conducts real-time technical mock interviews! It uses Gemini AI prompt pipelines for dynamic role-based question chains and the Web Speech API for voice response capturing and automated rubric scoring.";
+  if (q.includes('cartify') || q.includes('ecommerce') || q.includes('e-commerce') || q.includes('shop')) {
+    return "**Cartify** is my full-stack MERN e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices, and an admin dashboard with sales analytics across 520+ seeded demo products. Live at [cartify-mern-ruddy.vercel.app](https://cartify-mern-ruddy.vercel.app)!";
   }
   if (q.includes('education') || q.includes('college') || q.includes('university') || q.includes('abes') || q.includes('degree')) {
     return "I'm currently a **3rd-year B.Tech CSE student at ABES Engineering College**, Ghaziabad (2024-2028 batch). My core coursework includes DSA, OOP, OS, DBMS, and Networks. I also hold an **IBM PBEL Certificate** in enterprise web architecture with distinction!";
@@ -106,11 +103,11 @@ function getLocalSmartAnswer(userQuery) {
     return "You can reach me directly via email at **ayushpandey23042006@gmail.com**, connect on LinkedIn at [linkedin.com/in/ayush-kumar-pandey-a6880532b](https://linkedin.com/in/ayush-kumar-pandey-a6880532b), or check my code on GitHub at [github.com/ayush-3945](https://github.com/ayush-3945)!";
   }
   if (q.includes('challenge') || q.includes('technical challenge') || q.includes('problem') || q.includes('timeout') || q.includes('rate limit')) {
-    return "Two major technical challenges I solved: In **Cartify**, I optimized multi-attribute search and pagination across 520+ products using MongoDB compound indexing and aggregation pipelines. In **CoalDarpan**, I handled zero-connectivity underground mines using PWA Service Worker caching with offline data queueing that auto-syncs via WebSockets!";
+    return "Two major technical challenges I solved: In **Aptly.AI**, I ensured accurate semantic resume-to-job matching without bias by pairing PDF parsing and Gemini 2.5 Flash with a deterministic fallback scoring engine. In **CoalDarpan**, I handled zero-connectivity underground mines using PWA Service Worker caching with offline data queueing that auto-syncs via WebSockets!";
   }
   if (q.includes('hire') || q.includes('available') || q.includes('job') || q.includes('internship') || q.includes('role')) {
     return "Yes! I'm actively available for **Full Stack, Frontend, and AI Engineering roles** and internships. I'm ready to contribute to high-impact teams immediately!";
   }
 
-  return "I'm Ayush Pandey, a Full Stack & AI Systems Engineer! Feel free to ask me about my projects (**Cartify**, **Aptly.AI**, **CoalDarpan**, **AI Interview Agent**), my tech stack, education, or availability for roles!";
+  return "I'm Ayush Pandey, a Full Stack & AI Systems Engineer! Feel free to ask me about my projects (**CoalDarpan**, **Aptly.AI**, **Cartify**), my tech stack, education, or availability for roles!";
 }

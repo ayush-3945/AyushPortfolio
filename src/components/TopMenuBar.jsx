@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-export default function TopMenuBar({ onOpenWindow, onScrollTo }) {
+export default function TopMenuBar({ onOpenWindow, onScrollTo, activeSection = 'hero' }) {
   const [timeStr, setTimeStr] = useState('');
   const routerNavigate = useNavigate();
   const location = useLocation();
+  const isActivityPage = location.pathname === '/activity';
+  const isContactActive = !isActivityPage && activeSection === 'contact';
 
   const handleNavigate = (id) => {
     if (id === 'home') {
@@ -63,15 +65,15 @@ export default function TopMenuBar({ onOpenWindow, onScrollTo }) {
         </button>
         <button
           onClick={() => handleNavigate('activity')}
-          className="text-white/60 hover:text-[#FFC15E] transition-colors font-mono-code text-[11px] tracking-wider uppercase cursor-pointer"
+          className={`${isActivityPage ? 'text-white font-bold' : 'text-white/60'} hover:text-[#FFC15E] transition-colors font-mono-code text-[11px] tracking-wider uppercase cursor-pointer`}
         >
-          LOGS
+          Activity
         </button>
         <button
           onClick={() => handleNavigate('contact')}
-          className="text-white/60 hover:text-[#FFC15E] transition-colors font-mono-code text-[11px] tracking-wider uppercase cursor-pointer hidden sm:block"
+          className={`${isContactActive ? 'text-white font-bold' : 'text-white/60'} hover:text-[#FFC15E] transition-colors font-mono-code text-[11px] tracking-wider uppercase cursor-pointer hidden sm:block`}
         >
-          CONTACT
+          Contact
         </button>
       </div>
 

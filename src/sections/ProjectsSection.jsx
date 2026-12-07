@@ -13,7 +13,7 @@ export default function ProjectsSection() {
         <div>
           <div className="flex items-center gap-2 text-xs font-mono-code text-[#F5A623] uppercase tracking-widest mb-1.5 font-bold">
             <span className="w-2 h-2 rounded-full bg-[#F5A623] animate-pulse shadow-[0_0_8px_#FFC15E]"></span>
-            <span>FEATURED PRODUCTION BUILDS</span>
+            <span>Selected Projects</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
             Projects <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5A623] via-[#FFC15E] to-amber-200">& Architecture</span>
@@ -25,52 +25,49 @@ export default function ProjectsSection() {
       </div>
 
       <div className="space-y-8">
-        {/* Project 1: Cartify */}
-        <div className="glass-bento rounded-3xl p-6 sm:p-9 relative overflow-hidden border border-[#F5A623]/40 hover:border-[#F5A623]/70 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(245,166,35,0.2)] group transition-all duration-300">
-          {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-amber-500/20 via-orange-600/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
-
+        {/* Project 1: CoalDarpan */}
+        <div className="glass-bento rounded-3xl p-6 sm:p-9 relative overflow-hidden border border-[#F5A623]/30 hover:border-[#F5A623]/60 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(245,166,35,0.15)] group transition-all duration-300">
           <div className="relative z-10 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-2xl">🛍️</span>
+                <span className="text-2xl">🏛️</span>
                 <h3 className="text-2xl sm:text-3xl font-black text-white group-hover:text-[#FFC15E] transition-colors tracking-tight">
-                  Cartify
+                  CoalDarpan
                 </h3>
                 <span className="px-3 py-1 rounded-full bg-[#F5A623]/12 text-[#FFC15E] border border-[#F5A623]/25 text-[10px] font-mono-code font-bold uppercase tracking-wider">
-                  FULL-STACK MERN E-COMMERCE
+                  COAL MINING COMPLIANCE PWA
                 </span>
               </div>
-              <span className="text-xs font-mono-code text-white/40 font-semibold">2026 • PRODUCTION PLATFORM</span>
+              <span className="text-xs font-mono-code text-white/40 font-semibold">2026 • GOVERNANCE PWA</span>
             </div>
 
             <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-4xl">
-              A high-performance, feature-packed e-commerce web application featuring a <strong>520+ products catalog</strong> across 20 categories with sub-second multi-attribute filtering, JWT authentication with HTTP-only cookies, an interactive promotional coupon engine, instant zero-dependency tax invoice PDF generation, and a live admin sales analytics dashboard powered by MongoDB aggregation pipelines.
+              Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: I built the AI triage, real-time alerts, offline sync and auth.
             </p>
 
             {/* Architecture Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2">
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-[#FFC15E] font-black text-xl">520+ Products</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">20 Categories & Brands</div>
+                <div className="text-[#FFC15E] font-black text-xl">Gemini Triage</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">HAZARD CLASSIFICATION</div>
               </div>
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-[#F5A623] font-black text-xl">Admin Analytics</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">MongoDB Aggregations</div>
+                <div className="text-[#F5A623] font-black text-xl">WebSocket</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">REAL-TIME ALERTS</div>
               </div>
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-amber-400 font-black text-xl">Promo Engine</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Dynamic Discounts & Coupons</div>
+                <div className="text-amber-400 font-black text-xl">JWT RBAC</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">ROLE DASHBOARDS</div>
               </div>
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-amber-300 font-black text-xl">Tax Invoices</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Instant PDF Export</div>
+                <div className="text-amber-300 font-black text-xl">PWA</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">OFFLINE SYNC</div>
               </div>
             </div>
 
             {/* Tech Stack Pills */}
             <div className="flex flex-wrap gap-2 pt-1">
-              {['React 18', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB Atlas', 'Material-UI', 'Framer Motion', 'JWT Cookies', 'REST APIs'].map((tech, i) => (
+              {['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Tailwind CSS', 'Google Gemini', 'JWT', 'PWA'].map((tech, i) => (
                 <span
                   key={i}
                   className="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/70 text-xs font-mono-code hover:border-[#F5A623]/40 transition-colors"
@@ -83,9 +80,9 @@ export default function ProjectsSection() {
             {/* Action Links */}
             <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/[0.06]">
               <a
-                href="https://cartify-mern-ruddy.vercel.app"
+                href="https://coaldarpan.vercel.app"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-[#F5A623] hover:bg-[#FFC15E] text-black font-bold text-xs transition-all shadow-md flex items-center gap-2"
               >
                 <span>Live Demo</span>
@@ -93,9 +90,9 @@ export default function ProjectsSection() {
               </a>
 
               <a
-                href="https://github.com/ayush-3945/cartify-mern"
+                href="https://github.com/ayush-3945/ai-smart-issue-routing"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] font-semibold text-xs transition-all flex items-center gap-2 group/btn"
               >
                 <span>GitHub Repository</span>
@@ -118,33 +115,33 @@ export default function ProjectsSection() {
                   Aptly.AI
                 </h3>
                 <span className="px-3 py-1 rounded-full bg-[#F5A623]/12 text-[#FFC15E] border border-[#F5A623]/25 text-[10px] font-mono-code font-bold uppercase tracking-wider">
-                  CLINICAL TALENT INTELLIGENCE & ATS
+                  AI-ASSISTED ATS
                 </span>
               </div>
               <span className="text-xs font-mono-code text-white/40 font-semibold">2026 • AI PLATFORM</span>
             </div>
 
             <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-4xl">
-              An AI-native talent intelligence & ATS platform that automates hiring with semantic resume-to-job matching, real-time JD quality scoring with bias detection, interactive pipeline tracking, and dynamic interview kit generation.
+              Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.
             </p>
 
             {/* Architecture Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2">
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
                 <div className="text-[#FFC15E] font-black text-xl">Gemini 2.5</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Semantic Matcher</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">RESUME SCORING</div>
               </div>
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
                 <div className="text-[#F5A623] font-black text-xl">Kanban</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">ATS Pipeline</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">ATS PIPELINE</div>
               </div>
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-amber-400 font-black text-xl">Live Scorer</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">JD Quality & Bias</div>
+                <div className="text-amber-400 font-black text-xl">JD Scorer</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">QUALITY &amp; INCLUSIVITY</div>
               </div>
               <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-amber-300 font-black text-xl">Custom Kits</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Dynamic Interview</div>
+                <div className="text-amber-300 font-black text-xl">Fallback</div>
+                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">KEYWORD MATCHER</div>
               </div>
             </div>
 
@@ -165,7 +162,7 @@ export default function ProjectsSection() {
               <a
                 href="https://aptly-zeta.vercel.app"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-[#F5A623] hover:bg-[#FFC15E] text-black font-bold text-xs transition-all shadow-md flex items-center gap-2"
               >
                 <span>Live Demo</span>
@@ -175,7 +172,7 @@ export default function ProjectsSection() {
               <a
                 href="https://github.com/ayush-3945/Aptly"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] font-semibold text-xs transition-all flex items-center gap-2 group/btn"
               >
                 <span>GitHub Repository</span>
@@ -185,62 +182,39 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Project 3: CoalDarpan */}
-        <div className="glass-bento rounded-3xl p-6 sm:p-9 relative overflow-hidden border border-[#F5A623]/30 hover:border-[#F5A623]/60 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(245,166,35,0.15)] group transition-all duration-300">
-          <div className="relative z-10 space-y-5">
+        {/* Project 3: Cartify */}
+        <div className="glass-bento rounded-3xl p-6 sm:p-9 relative overflow-hidden border border-white/[0.08] hover:border-[#F5A623]/40 shadow-[0_20px_50px_rgba(0,0,0,0.7)] group transition-all duration-300">
+          <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-2xl">🏛️</span>
-                <h3 className="text-2xl sm:text-3xl font-black text-white group-hover:text-[#FFC15E] transition-colors tracking-tight">
-                  CoalDarpan
+                <span className="text-2xl">🛍️</span>
+                <h3 className="text-2xl font-bold text-white group-hover:text-[#FFC15E] transition-colors tracking-tight">
+                  Cartify
                 </h3>
                 <span className="px-3 py-1 rounded-full bg-[#F5A623]/12 text-[#FFC15E] border border-[#F5A623]/25 text-[10px] font-mono-code font-bold uppercase tracking-wider">
-                  SMART ISSUE ROUTING PWA
+                  E-COMMERCE · MERN
                 </span>
               </div>
-              <span className="text-xs font-mono-code text-white/40 font-semibold">2026 • GOVERNANCE PWA</span>
+              <span className="text-xs font-mono-code text-white/40 font-semibold">2026</span>
             </div>
 
-            <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-4xl">
-              Digital governance and smart issue routing Progressive Web App built during a national hackathon to digitize offline processes. Features role-based dashboards, real-time <strong>WebSocket</strong> notifications, <strong>JWT</strong> authentication, and AI-powered categorization using <strong>Google Gemini</strong> for image analysis.
+            <p className="text-white/70 text-sm sm:text-[15px] leading-relaxed max-w-3xl">
+              Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.
             </p>
 
-            {/* Architecture Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-2">
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-[#FFC15E] font-black text-xl">Gemini Vision</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Hazard Analysis</div>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-[#F5A623] font-black text-xl">WebSocket</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">&lt;50ms Alert Sync</div>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-amber-400 font-black text-xl">JWT RBAC</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Role Dashboards</div>
-              </div>
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center group-hover:border-[#F5A623]/25 transition-all">
-                <div className="text-amber-300 font-black text-xl">PWA Ready</div>
-                <div className="text-[10px] text-white/40 font-mono-code uppercase mt-0.5">Offline Queueing</div>
-              </div>
-            </div>
-
-            {/* Tech Stack Pills */}
+            {/* Tech Tags */}
             <div className="flex flex-wrap gap-2 pt-1">
-              {['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Tailwind CSS', 'Google Gemini', 'JWT', 'PWA'].map((tech, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/70 text-xs font-mono-code hover:border-[#F5A623]/40 transition-colors"
-                >
-                  {tech}
+              {['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'JWT', 'MUI'].map((t, i) => (
+                <span key={i} className="text-xs font-mono-code px-3 py-1.5 rounded-xl bg-white/[0.04] text-white/70 border border-white/[0.08]">
+                  {t}
                 </span>
               ))}
             </div>
 
-            {/* Action Links */}
+            {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/[0.06]">
               <a
-                href="https://coaldarpan.vercel.app"
+                href="https://cartify-mern-ruddy.vercel.app"
                 target="_blank"
                 rel="noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-[#F5A623] hover:bg-[#FFC15E] text-black font-bold text-xs transition-all shadow-md flex items-center gap-2"
@@ -250,63 +224,7 @@ export default function ProjectsSection() {
               </a>
 
               <a
-                href="https://github.com/ayush-3945/ai-smart-issue-routing"
-                target="_blank"
-                rel="noreferrer"
-                className="px-5 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] font-semibold text-xs transition-all flex items-center gap-2 group/btn"
-              >
-                <span>GitHub Repository</span>
-                <span className="group-hover/btn:translate-x-0.5 transition-transform">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Project 4: AI Interview Agent */}
-        <div className="glass-bento rounded-3xl p-6 sm:p-9 relative overflow-hidden border border-white/[0.08] hover:border-[#F5A623]/40 shadow-[0_20px_50px_rgba(0,0,0,0.7)] group transition-all duration-300">
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-2xl">🎙️</span>
-                <h3 className="text-2xl font-bold text-white group-hover:text-[#FFC15E] transition-colors tracking-tight">
-                  AI Interview Agent
-                </h3>
-                <span className="px-3 py-1 rounded-full bg-[#F5A623]/12 text-[#FFC15E] border border-[#F5A623]/25 text-[10px] font-mono-code font-bold uppercase tracking-wider">
-                  MULTIMODAL AI TOOL
-                </span>
-              </div>
-              <span className="text-xs font-mono-code text-white/40 font-semibold">2026</span>
-            </div>
-
-            <p className="text-white/70 text-sm sm:text-[15px] leading-relaxed max-w-3xl">
-              Real-time interactive technical mock interview simulator. Dynamically generates role-based question chains across custom difficulty presets using <strong>Google Gemini prompt pipelines</strong> and captures speech responses with the <strong>Web Speech API</strong> for instant rubric evaluation.
-            </p>
-
-            {/* Tech Tags */}
-            <div className="flex flex-wrap gap-2 pt-1">
-              {['React.js', 'Node.js', 'Web Speech API', 'Gemini AI', 'Tailwind CSS', 'Vite'].map((t, i) => (
-                <span key={i} className="text-xs font-mono-code px-3 py-1.5 rounded-xl bg-white/[0.04] text-white/70 border border-white/[0.08]">
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-white/[0.06]">
-              <div title="Demo coming soon" className="cursor-not-allowed inline-flex">
-                <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  title="Demo coming soon"
-                  className="px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white/40 font-bold text-xs opacity-50 pointer-events-none cursor-not-allowed flex items-center gap-2 select-none"
-                >
-                  <span>Live Demo</span>
-                  <ExternalLink size={14} />
-                </a>
-              </div>
-
-              <a
-                href="https://github.com/ayush-3945/AI-Interview-Agent"
+                href="https://github.com/ayush-3945/cartify-mern"
                 target="_blank"
                 rel="noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#F5A623]/40 text-white hover:text-[#FFC15E] font-semibold text-xs transition-all flex items-center gap-2 group/btn"

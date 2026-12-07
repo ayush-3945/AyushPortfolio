@@ -1,92 +1,49 @@
 import React, { useState, useEffect } from 'react';
 import { GitCommit, ExternalLink, RefreshCw, AlertCircle } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { fetchPortfolioRepoCommits } from '../utils/githubCommits';
 
 export default function GithubFeedWindow() {
   const [commits, setCommits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const fetchGithubEvents = async () => {
+  const fetchGithubCommits = async () => {
     setLoading(true);
     setError(null);
     try {
-      // Get the username from the github URL (e.g., https://github.com/ayush-3945)
-      const username = portfolioData.personal.github.split('/').pop();
-      const response = await fetch(`https://api.github.com/users/${username}/events/public`);
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch GitHub activity');
-      }
-      
-      const data = await response.json();
-      
-      // Extract PushEvents and flatten commits
-      const recentCommits = [];
-      data.forEach(event => {
-        if (event.type === 'PushEvent' && event.payload) {
-          if (event.payload.commits && event.payload.commits.length > 0) {
-            // GitHub returns commits from oldest to newest in a push event, so we reverse it
-            const eventCommits = [...event.payload.commits].reverse();
-            eventCommits.forEach(commit => {
-              recentCommits.push({
-                id: commit.sha,
-                message: commit.message,
-                repoName: event.repo.name,
-                repoUrl: `https://github.com/${event.repo.name}`,
-                commitUrl: `https://github.com/${event.repo.name}/commit/${commit.sha}`,
-                date: new Date(event.created_at)
-              });
-            });
-          } else {
-            // Fallback for PushEvent without commits array
-            const branch = event.payload.ref ? event.payload.ref.replace('refs/heads/', '') : 'main';
-            recentCommits.push({
-              id: event.payload.head ? event.payload.head.substring(0, 7) : event.id,
-              message: `Pushed updates to ${branch}`,
-              repoName: event.repo.name,
-              repoUrl: `https://github.com/${event.repo.name}`,
-              commitUrl: `https://github.com/${event.repo.name}/commits/${branch}`,
-              date: new Date(event.created_at)
-            });
-          }
-        } else if (event.type === 'CreateEvent') {
-          recentCommits.push({
-            id: event.id,
-            message: `Created ${event.payload.ref_type} ${event.payload.ref || ''}`,
-            repoName: event.repo.name,
-            repoUrl: `https://github.com/${event.repo.name}`,
-            commitUrl: `https://github.com/${event.repo.name}`,
-            date: new Date(event.created_at)
-          });
-        } else if (event.type === 'PullRequestEvent' && event.payload.action === 'opened') {
-          recentCommits.push({
-            id: event.id,
-            message: `Opened PR: ${event.payload.pull_request.title}`,
-            repoName: event.repo.name,
-            repoUrl: `https://github.com/${event.repo.name}`,
-            commitUrl: event.payload.pull_request.html_url,
-            date: new Date(event.created_at)
-          });
-        }
-      });
-      
-      // Show latest 15 commits
-      setCommits(recentCommits.slice(0, 15));
+      const merged = await fetchPortfolioRepoCommits(10, 10);
+      setCommits(merged);
     } catch (err) {
-      console.error('Error fetching GitHub feed:', err);
-      setError('Failed to load recent activity. You might have hit the GitHub API rate limit.');
+      setCommits([]);
+      setError('GitHub data unavailable');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchGithubEvents();
+    fetchGithubCommits();
   }, []);
 
-  const formatDate = (date) => {
+  const formatRelativeTime = (date) => {
+    const diffSec = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+    if (diffSec < 60) return 'just now';
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin} ${diffMin === 1 ? 'min' : 'mins'} ago`;
+    const diffHours = Math.floor(diffMin / 60);
+    if (diffHours < 24) return `${diffHours} ${diffHours === 1 ? 'hour' : 'hours'} ago`;
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays < 30) return `${diffDays} ${diffDays === 1 ? 'day' : 'days'} ago`;
+    const diffMonths = Math.floor(diffDays / 30);
+    if (diffMonths < 12) return `${diffMonths} ${diffMonths === 1 ? 'month' : 'months'} ago`;
+    const diffYears = Math.floor(diffDays / 365);
+    return `${diffYears} ${diffYears === 1 ? 'year' : 'years'} ago`;
+  };
+
+  const formatExactDate = (date) => {
     return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
       month: 'short',
       day: 'numeric',
       hour: '2-digit',
@@ -99,13 +56,13 @@ export default function GithubFeedWindow() {
       <div className="border-b border-white/[0.08] pb-3 flex items-center justify-between">
         <div>
           <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase flex items-center gap-2">
-            <span>Live Commits</span>
+            <span>Recent Commits</span>
             <span className="text-[#FFC15E] text-xl">🐙</span>
           </h2>
         </div>
         <div className="flex items-center gap-2">
           <button 
-            onClick={fetchGithubEvents}
+            onClick={fetchGithubCommits}
             disabled={loading}
             className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white/60 hover:text-white transition-colors"
             title="Refresh Feed"
@@ -115,7 +72,7 @@ export default function GithubFeedWindow() {
           <a
             href={portfolioData.personal.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F5A623]/10 text-[#FFC15E] font-bold text-xs hover:bg-[#F5A623]/20 transition-colors"
           >
             <span>View Profile</span>
@@ -140,9 +97,19 @@ export default function GithubFeedWindow() {
         ) : error ? (
           <div className="flex flex-col items-center justify-center h-[200px] text-center space-y-3">
             <AlertCircle size={32} className="text-red-400" />
-            <p className="text-white/70 text-sm">{error}</p>
+            <p className="text-white/70 text-sm">
+              GitHub data unavailable.{' '}
+              <a
+                href={portfolioData.personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FFC15E] underline hover:text-amber-300"
+              >
+                View profile
+              </a>
+            </p>
             <button 
-              onClick={fetchGithubEvents}
+              onClick={fetchGithubCommits}
               className="px-4 py-2 bg-white/[0.05] hover:bg-white/[0.1] rounded-lg text-xs font-bold"
             >
               Try Again
@@ -167,21 +134,26 @@ export default function GithubFeedWindow() {
                     <a 
                       href={commit.repoUrl} 
                       target="_blank" 
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="text-[10px] font-mono-code font-bold text-white/50 hover:text-[#FFC15E] transition-colors uppercase tracking-wider"
                     >
-                      {commit.repoName.split('/').pop()}
+                      {commit.repoName}
                     </a>
-                    <span className="text-[10px] text-white/40">{formatDate(commit.date)}</span>
+                    <span
+                      title={formatExactDate(commit.date)}
+                      className="text-[10px] text-white/40 cursor-help"
+                    >
+                      {formatRelativeTime(commit.date)}
+                    </span>
                   </div>
                   
                   <a 
                     href={commit.commitUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="block text-sm text-white/90 font-medium hover:text-white mb-2 line-clamp-2"
                   >
-                    {commit.message.split('\n')[0]}
+                    {commit.message}
                   </a>
                   
                   <div className="flex items-center gap-1.5 text-xs text-white/40 font-mono-code">

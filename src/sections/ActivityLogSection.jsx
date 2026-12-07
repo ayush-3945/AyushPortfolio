@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { ExternalLink, Terminal as TerminalIcon } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
+import { fetchPortfolioRepoCommits } from '../utils/githubCommits';
 
 export default function ActivityLogSection() {
   const [commits, setCommits] = useState([]);
@@ -8,80 +8,22 @@ export default function ActivityLogSection() {
   const [error, setError] = useState(null);
   const [expanded, setExpanded] = useState(false);
 
-  const fetchGithubEvents = async () => {
+  const fetchCommits = async () => {
     setLoading(true);
     setError(null);
     try {
-      const username = portfolioData.personal.github.split('/').pop();
-      const response = await fetch(`https://api.github.com/users/${username}/events/public`);
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch GitHub activity');
-      }
-      
-      const data = await response.json();
-      
-      const recentCommits = [];
-      data.forEach(event => {
-        if (event.type === 'PushEvent' && event.payload) {
-          if (event.payload.commits && event.payload.commits.length > 0) {
-            const eventCommits = [...event.payload.commits].reverse();
-            eventCommits.forEach(commit => {
-              recentCommits.push({
-                id: commit.sha,
-                message: commit.message,
-                repoName: event.repo.name.split('/').pop().toUpperCase(),
-                repoUrl: `https://github.com/${event.repo.name}`,
-                commitUrl: `https://github.com/${event.repo.name}/commit/${commit.sha}`,
-                date: new Date(event.created_at)
-              });
-            });
-          } else {
-            const branch = event.payload.ref ? event.payload.ref.replace('refs/heads/', '') : 'main';
-            recentCommits.push({
-              id: event.payload.head ? event.payload.head.substring(0, 7) : event.id,
-              message: `Pushed updates to ${branch}`,
-              repoName: event.repo.name.split('/').pop().toUpperCase(),
-              repoUrl: `https://github.com/${event.repo.name}`,
-              commitUrl: `https://github.com/${event.repo.name}/commits/${branch}`,
-              date: new Date(event.created_at)
-            });
-          }
-        } else if (event.type === 'CreateEvent') {
-          recentCommits.push({
-            id: event.id,
-            message: `Created ${event.payload.ref_type} ${event.payload.ref || ''}`,
-            repoName: event.repo.name.split('/').pop().toUpperCase(),
-            repoUrl: `https://github.com/${event.repo.name}`,
-            commitUrl: `https://github.com/${event.repo.name}`,
-            date: new Date(event.created_at)
-          });
-        } else if (event.type === 'PullRequestEvent' && event.payload.action === 'opened') {
-          recentCommits.push({
-            id: event.id,
-            message: `Opened PR: ${event.payload.pull_request.title}`,
-            repoName: event.repo.name.split('/').pop().toUpperCase(),
-            repoUrl: `https://github.com/${event.repo.name}`,
-            commitUrl: event.payload.pull_request.html_url,
-            date: new Date(event.created_at)
-          });
-        }
-      });
-      
-      // Ensure strict chronological order (newest first)
-      recentCommits.sort((a, b) => b.date - a.date);
-      
-      setCommits(recentCommits.slice(0, 20)); // Store top 20
+      const merged = await fetchPortfolioRepoCommits(10);
+      setCommits(merged);
     } catch (err) {
-      console.error('Error fetching Activity Log:', err);
-      setError('Unable to fetch live activity.');
+      setCommits([]);
+      setError('GitHub data unavailable');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchGithubEvents();
+    fetchCommits();
   }, []);
 
   const formatDate = (date) => {
@@ -92,7 +34,7 @@ export default function ActivityLogSection() {
     }).format(date).replace(/-/g, '.');
   };
 
-  const displayedCommits = expanded ? commits : commits.slice(0, 5);
+  const displayedCommits = expanded ? commits : commits.slice(0, 10);
 
   return (
     <section className="w-full max-w-7xl mx-auto px-4 md:px-8 mt-12 mb-24">
@@ -107,7 +49,7 @@ export default function ActivityLogSection() {
         </h2>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-4">
           <p className="text-white/50 text-sm md:text-base max-w-xl font-mono-code">
-            A reverse-chronological syslog — commits synced live from GitHub. Every line is a real, dated event.
+            Commits synced from GitHub. Every line is a real, dated event.
           </p>
           <div className="flex items-center gap-2 text-xs font-mono-code text-white/40">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
@@ -126,8 +68,11 @@ export default function ActivityLogSection() {
             <span>TAIL -F ~/ACTIVITY.LOG</span>
           </div>
           <div className="flex items-center gap-4 text-[10px] sm:text-xs font-mono-code uppercase tracking-wider text-white/40">
-            <span className="hidden sm:inline">{displayedCommits.length} LINES</span>
-            <span className="text-emerald-400">{commits.length} COMMITS</span>
+            <span className="text-emerald-400">
+              {loading || error || commits.length === 0
+                ? '0 COMMITS'
+                : `showing ${displayedCommits.length} of ${commits.length}`}
+            </span>
           </div>
         </div>
 
@@ -175,15 +120,15 @@ export default function ActivityLogSection() {
                   </div>
 
                   {/* Message */}
-                  <div className="text-white/70 flex-1 truncate group-hover:text-white transition-colors" title={commit.message.split('\n')[0]}>
-                    {commit.message.split('\n')[0]}
+                  <div className="text-white/70 flex-1 truncate group-hover:text-white transition-colors" title={commit.message}>
+                    {commit.message}
                   </div>
 
                   {/* Hash / Link */}
                   <a 
                     href={commit.commitUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-end gap-1.5 text-[#38bdf8] hover:text-[#7dd3fc] shrink-0 w-[80px] transition-colors"
                   >
                     <span className="tracking-wider">{commit.id.substring(0, 7)}</span>
@@ -197,7 +142,7 @@ export default function ActivityLogSection() {
       </div>
 
       {/* Expand/Collapse Action */}
-      {!loading && !error && commits.length > 5 && (
+      {!loading && !error && commits.length > 10 && (
         <div className="mt-4 flex justify-end">
           <button
             onClick={() => setExpanded(!expanded)}

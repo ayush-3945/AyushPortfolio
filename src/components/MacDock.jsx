@@ -9,11 +9,11 @@ import {
   Mail, 
   Github, 
   Linkedin, 
-  Twitter,
   Terminal,
   Command
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import XIcon from './XIcon';
 
 export default function MacDock({ openWindows = [], activeSection = 'hero', onToggleWindow, onOpenSearch, onScrollTo }) {
   const routerNavigate = useNavigate();
@@ -36,9 +36,9 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
   ];
 
   const socialItems = [
-    { label: 'GitHub Feed', icon: Github, action: () => handleItemClick('github') },
+    { label: 'GitHub', icon: Github, url: portfolioData.personal.github },
     { label: 'LinkedIn', icon: Linkedin, url: portfolioData.personal.linkedin },
-    { label: 'Twitter', icon: Twitter, url: portfolioData.personal.twitter },
+    { label: 'X', icon: XIcon, url: portfolioData.personal.twitter },
   ];
 
   return (
@@ -56,7 +56,8 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
             <button
               key={item.id}
               onClick={item.action}
-              className={`group relative p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-2 hover:scale-125 cursor-pointer flex flex-col items-center justify-center ${
+              aria-label={item.label}
+              className={`group relative p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-2 hover:scale-125 focus-visible:-translate-y-2 focus-visible:scale-125 cursor-pointer flex flex-col items-center justify-center ${
                 isFront
                   ? 'bg-[#F5A623]/25 text-[#FFC15E] border border-[#F5A623]/50 shadow-[0_0_15px_rgba(245,166,35,0.4)] scale-105'
                   : isOpen
@@ -69,7 +70,7 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
               <IconComponent size={19} strokeWidth={1.8} />
               
               {/* Tooltip */}
-              <span className="absolute -top-9 opacity-0 group-hover:opacity-100 transition-opacity bg-[#080b11] text-white text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-white/10 shadow-lg pointer-events-none whitespace-nowrap">
+              <span className="absolute -top-9 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity bg-[#080b11] text-white text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-white/10 shadow-lg pointer-events-none whitespace-nowrap">
                 {item.label}
               </span>
 
@@ -86,17 +87,18 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
         {/* Socials with Clean Outline Icons */}
         {socialItems.map((s, idx) => {
           const SocialIcon = s.icon;
-          const commonClasses = "group relative p-2.5 rounded-xl text-white/60 hover:text-white hover:-translate-y-2 hover:scale-125 hover:bg-white/[0.06] transition-all duration-200 cursor-pointer flex items-center justify-center";
+          const commonClasses = "group relative p-2.5 rounded-xl text-white/60 hover:text-white hover:-translate-y-2 hover:scale-125 focus-visible:-translate-y-2 focus-visible:scale-125 hover:bg-white/[0.06] transition-all duration-200 cursor-pointer flex items-center justify-center";
           
           if (s.action) {
             return (
               <button
                 key={idx}
                 onClick={s.action}
+                aria-label={s.label}
                 className={commonClasses}
               >
                 <SocialIcon size={19} strokeWidth={1.8} />
-                <span className="absolute -top-9 opacity-0 group-hover:opacity-100 transition-opacity bg-[#080b11] text-white text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-white/10 shadow-lg pointer-events-none whitespace-nowrap">
+                <span className="absolute -top-9 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity bg-[#080b11] text-white text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-white/10 shadow-lg pointer-events-none whitespace-nowrap">
                   {s.label}
                 </span>
                 {openWindows.includes('github') && s.label.includes('GitHub') && (
@@ -111,11 +113,12 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
               key={idx}
               href={s.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              aria-label={s.label}
               className={commonClasses}
             >
               <SocialIcon size={19} strokeWidth={1.8} />
-              <span className="absolute -top-9 opacity-0 group-hover:opacity-100 transition-opacity bg-[#080b11] text-white text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-white/10 shadow-lg pointer-events-none whitespace-nowrap">
+              <span className="absolute -top-9 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity bg-[#080b11] text-white text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-md border border-white/10 shadow-lg pointer-events-none whitespace-nowrap">
                 {s.label}
               </span>
             </a>

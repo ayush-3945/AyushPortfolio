@@ -36,33 +36,27 @@ export const AI_KNOWLEDGE_BASE = {
   skills: {
     frontend: ["React 19", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Vite", "PWA"],
     backend: ["Node.js", "Express.js", "MongoDB", "Socket.IO", "REST APIs", "JWT", "RBAC"],
-    ai_and_tools: ["Google Gemini AI", "Python", "C/C++", "Java", "Git", "Vercel", "Firebase", "Web Speech API"]
+    ai_and_tools: ["Google Gemini AI", "Python", "C/C++", "Java", "Git", "Vercel", "Firebase"]
   },
 
   deepProjects: {
-    cartify: {
-      title: "Cartify (Production-Ready Full-Stack MERN E-Commerce Platform)",
-      architecture: "React 18 + Redux Toolkit + Node.js + Express + MongoDB Atlas + Material-UI + Framer Motion + JWT HTTP-only cookies",
-      deepDive: "Full-stack e-commerce platform serving 520+ products across 20 categories and 35 brands. Features sub-second search and multi-facet filtering, dynamic promo/coupon code engine with live percentage recalculations, zero-dependency browser-native tax invoice PDF generation, and a live admin sales analytics dashboard powered by MongoDB aggregation pipelines.",
-      technicalChallenge: "Optimizing multi-attribute search and pagination across a 520+ item catalog without latency spikes, and computing real-time gross revenue and category trends without blocking checkout transactions. Solved using MongoDB compound indexing and aggregation pipelines."
-    },
-    aptlyAI: {
-      title: "Aptly.AI (Clinical Talent Intelligence & ATS Platform)",
-      architecture: "React 19 + Node.js + Express + MongoDB + Gemini 2.5 Flash API + JWT + Vanilla CSS",
-      deepDive: "An AI-native talent intelligence & ATS platform that automates hiring with semantic resume-to-job matching, real-time JD quality scoring with bias detection, interactive Kanban pipeline tracking, and dynamic interview question kit generation.",
-      technicalChallenge: "Ensuring high-accuracy semantic matching between varied resume formats and job descriptions while maintaining zero bias. Solved using automated PDF parsing with Gemini 2.5 Flash coupled with a deterministic fallback scoring engine."
-    },
     coalDarpan: {
-      title: "CoalDarpan (National Hackathon Project)",
+      title: "CoalDarpan (Smart India Hackathon 2026 Project)",
       architecture: "React + Node.js + Express + MongoDB + Socket.IO + Google Gemini Vision AI + JWT RBAC + PWA",
-      deepDive: "Built for statutory hazard mitigation in offline coal mining workflows. Google Gemini Vision analyzes incident images with 98.6% accuracy, while Socket.IO broadcasts alerts in <50ms across role-based dashboards (Admin, Field Team, Nearby Workers).",
+      deepDive: "Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: built the AI triage, real-time alerts, offline sync and auth.",
       technicalChallenge: "Handling zero-connectivity underground mining environments. Solved by implementing PWA Service Worker caching with client-side indexed data queueing that auto-syncs via WebSockets when connectivity is restored."
     },
-    aiInterviewAgent: {
-      title: "AI Interview Agent",
-      architecture: "React.js + Node.js + Web Speech API + Gemini AI Prompt Chains + Tailwind CSS",
-      deepDive: "Conducts real-time voice technical mock interviews using Gemini AI prompt pipelines for dynamic question chaining and Web Speech API for voice-to-text response capturing and instant rubric scoring.",
-      technicalChallenge: "Handling continuous speech recognition accuracy across varying microphone quality and accents. Solved using transcript buffering with real-time text normalization before passing to Gemini evaluation prompts."
+    aptlyAI: {
+      title: "Aptly.AI (AI-Assisted ATS Platform)",
+      architecture: "React 19 + Node.js + Express + MongoDB + Gemini 2.5 Flash + JWT + Vanilla CSS",
+      deepDive: "Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.",
+      technicalChallenge: "Ensuring high-accuracy semantic matching between varied resume formats and job descriptions while maintaining zero bias. Solved using automated PDF parsing with Gemini 2.5 Flash coupled with a deterministic fallback scoring engine."
+    },
+    cartify: {
+      title: "Cartify (E-Commerce · MERN)",
+      architecture: "React + Redux Toolkit + Node.js + Express + MongoDB + JWT (HTTP-only cookies, OTP verification) + MUI",
+      deepDive: "Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.",
+      technicalChallenge: "Optimizing multi-attribute product search/filtering across 520+ seeded demo products and computing real-time admin sales analytics without blocking checkout flows."
     }
   },
 
@@ -71,21 +65,20 @@ export const AI_KNOWLEDGE_BASE = {
     profile: "https://github.com/ayush-3945",
     totalCommits: "500+ across production repos",
     featuredRepos: [
-      "ayush-3945/cartify-mern",
-      "ayush-3945/Aptly",
       "ayush-3945/ai-smart-issue-routing (CoalDarpan PWA)",
-      "ayush-3945/AI-Interview-Agent",
+      "ayush-3945/Aptly",
+      "ayush-3945/cartify-mern",
       "ayush-3945/AyushPortfolio"
     ]
   },
 
   starterPrompts: [
-    "Tell me about Cartify (520+ products)",
-    "Tell me about Aptly.AI",
     "Tell me about CoalDarpan",
+    "Tell me about Aptly.AI",
+    "Tell me about Cartify",
+    "What's his strongest skill?",
     "Is he available for hire?",
     "What's his educational background?",
-    "How does his AI Interview Agent work?",
     "What does he like to do outside coding?",
     "What tech stack does he prefer and why?",
     "How can I contact him?",
@@ -116,25 +109,20 @@ GitHub: https://github.com/ayush-3945 (500+ commits)
 LinkedIn: https://linkedin.com/in/ayush-kumar-pandey-a6880532b
 
 FEATURED PROJECTS & TECHNICAL DEEP DIVES:
-1. Cartify (Full-Stack MERN E-Commerce Platform)
-   - What it is: High-performance e-commerce web application featuring 520+ products catalog across 20 categories, real-time admin analytics, dynamic promo coupon engine, and instant browser-native PDF tax invoices.
-   - Tech Architecture: React 18, Redux Toolkit, Node.js, Express, MongoDB Atlas, Material-UI, Framer Motion, JWT HTTP-only cookies.
-   - Live URL: https://cartify-mern-ruddy.vercel.app
-
-2. Aptly.AI (Clinical Talent Intelligence & ATS Platform)
-   - What it is: AI-native ATS platform with semantic resume-to-job matching, real-time JD quality scoring, interactive Kanban pipeline tracking, and dynamic interview kit generation.
-   - Tech Architecture: React 19, Node.js, Express, MongoDB, Gemini 2.5 Flash API, JWT.
-   - Live URL: https://aptly-zeta.vercel.app
-
-3. CoalDarpan (National Hackathon Project)
-   - What it is: Smart Issue Routing PWA for digital governance in offline coal mining workflows.
-   - Tech Architecture: React, Node.js, Express, MongoDB, Socket.io, Google Gemini Vision AI, JWT, RBAC, PWA.
+1. CoalDarpan (Smart India Hackathon 2026)
+   - What it is: Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: built the AI triage, real-time alerts, offline sync and auth.
+   - Tech Architecture: React, Node.js, Express, MongoDB, Socket.io, Tailwind CSS, Gemini, JWT, PWA.
    - Live URL: https://coaldarpan.vercel.app
 
-4. AI Interview Agent
-   - What it is: Real-time voice mock interview simulator.
-   - Tech Architecture: React.js, Node.js, Web Speech API, Google Gemini AI prompt chains, Tailwind CSS.
-   - GitHub: https://github.com/ayush-3945/AI-Interview-Agent
+2. Aptly.AI (AI-Assisted ATS)
+   - What it is: Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.
+   - Tech Architecture: React 19, Node.js, Express, MongoDB, Gemini 2.5 Flash, JWT, Vanilla CSS.
+   - Live URL: https://aptly-zeta.vercel.app
+
+3. Cartify (E-Commerce · MERN)
+   - What it is: Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.
+   - Tech Architecture: React, Redux Toolkit, Node.js, Express, MongoDB, JWT, MUI.
+   - Live URL: https://cartify-mern-ruddy.vercel.app
 
 HOBBIES & PERSONAL INTERESTS:
 - Music: The Weeknd (Synthwave/R&B - 'After Hours', 'Save Your Tears'), KR$NA & Seedhe Maut (Desi Hip Hop - 'Hola Amigo', 'Nanchaku', 'Naksha').

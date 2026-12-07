@@ -97,6 +97,7 @@ export default function app() {
         <TopMenuBar
           onOpenWindow={handleToggleWindow}
           onScrollTo={scrollToSection}
+          activeSection={activeSection}
         />
 
         {/* 2. Routing Setup */}

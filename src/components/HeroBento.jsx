@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
+import { ArrowDown, Mail, Download } from 'lucide-react';
 import ayushPhoto from '../assets/ayush.jpeg';
 import { portfolioData } from '../data/portfolioData';
 import SpotifyWidget from './SpotifyWidget';
@@ -7,6 +8,10 @@ import { QuoteCarousel, StatusCard, LatestWritingCard } from './Cards';
 
 export default function HeroBento({ onOpenWindow, onScrollTo }) {
   const { personal } = portfolioData;
+  const [hasLiveSpotify, setHasLiveSpotify] = useState(false);
+  const handleSpotifyAvailability = useCallback((isAvailable) => {
+    setHasLiveSpotify(isAvailable);
+  }, []);
   const navigate = (id) => {
     if (onOpenWindow) onOpenWindow(id);
     else if (onScrollTo) onScrollTo(id);
@@ -37,22 +42,32 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-4 pt-2">
+          <div className="flex flex-wrap min-[1200px]:flex-nowrap items-center gap-3 min-[1200px]:gap-2 pt-2">
+            <button
+              onClick={() => navigate('projects')}
+              className="px-4 sm:px-6 py-3.5 min-[1200px]:px-2.5 min-[1200px]:py-3 xl:px-3.5 2xl:px-5 rounded-xl bg-white text-black font-extrabold text-xs min-[1200px]:text-[10px] xl:text-[11px] 2xl:text-xs tracking-wider min-[1200px]:tracking-wide 2xl:tracking-wider uppercase hover:bg-[#F5A623] hover:text-black transition-all shadow-[0_10px_25px_rgba(255,255,255,0.1)] hover:shadow-[#F5A623]/40 cursor-pointer flex items-center justify-center gap-2 min-[1200px]:gap-1.5 2xl:gap-2 whitespace-nowrap group"
+            >
+              <span>View Projects</span>
+              <ArrowDown size={14} className="shrink-0 group-hover:translate-y-0.5 transition-transform" />
+            </button>
+
             <button
               onClick={() => navigate('contact')}
-              className="px-7 py-3.5 rounded-xl bg-white text-black font-extrabold text-xs tracking-widest uppercase hover:bg-[#F5A623] hover:text-black transition-all shadow-[0_10px_25px_rgba(255,255,255,0.1)] hover:shadow-[#F5A623]/40 cursor-pointer flex items-center gap-2 group"
+              className="px-4 sm:px-6 py-3.5 min-[1200px]:px-2.5 min-[1200px]:py-3 xl:px-3.5 2xl:px-5 rounded-xl bg-white/[0.05] border border-white/20 hover:border-[#F5A623]/50 text-white hover:text-[#FFC15E] font-extrabold text-xs min-[1200px]:text-[10px] xl:text-[11px] 2xl:text-xs tracking-wider min-[1200px]:tracking-wide 2xl:tracking-wider uppercase transition-all cursor-pointer flex items-center justify-center gap-2 min-[1200px]:gap-1.5 2xl:gap-2 whitespace-nowrap group"
             >
-              <span>START PROJECT</span>
-              <span className="group-hover:translate-x-1 transition-transform">↗</span>
+              <Mail size={14} className="shrink-0" />
+              <span>Get in Touch</span>
             </button>
 
             <a
-              href={personal.resumeUrl}
+              href="/Ayush_Pandey_Resume.pdf"
+              download="Ayush_Pandey_Resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="px-6 py-3.5 text-white/70 hover:text-[#FFC15E] font-mono-code font-bold text-xs tracking-wider uppercase transition-colors cursor-pointer flex items-center gap-2 hover:border-[#F5A623]/30"
+              className="w-full min-[1200px]:w-auto px-4 sm:px-6 py-3.5 min-[1200px]:px-2.5 min-[1200px]:py-3 xl:px-3.5 2xl:px-5 rounded-xl bg-white/[0.05] border border-white/20 hover:border-[#F5A623]/50 text-white hover:text-[#FFC15E] font-extrabold text-xs min-[1200px]:text-[10px] xl:text-[11px] 2xl:text-xs tracking-wider min-[1200px]:tracking-wide 2xl:tracking-wider uppercase transition-all cursor-pointer flex items-center justify-center gap-2 min-[1200px]:gap-1.5 2xl:gap-2 whitespace-nowrap group"
             >
-              <span>READ RESUME</span>
+              <Download size={14} className="shrink-0" />
+              <span>Download Resume</span>
             </a>
           </div>
         </div>
@@ -85,21 +100,21 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
 
       </div>
 
-      {/* 2. BOTTOM ROW: [Latest Writing (4 cols)] + [Spotify Player (4 cols)] + [GitHub Heatmap (4 cols)] */}
+      {/* 2. BOTTOM ROW: [Latest Writing] + [Spotify Player (only when live)] + [GitHub Heatmap] */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch pt-2">
         
-        {/* Latest Writing (4 cols) */}
-        <div className="md:col-span-4 lg:col-span-4">
+        {/* Latest Writing */}
+        <div className={hasLiveSpotify ? 'md:col-span-4 lg:col-span-4' : 'md:col-span-6 lg:col-span-6'}>
           <LatestWritingCard onArticleClick={() => navigate('article')} />
         </div>
 
-        {/* Spotify Compact Player (4 cols) */}
-        <div className="md:col-span-4 lg:col-span-4 flex flex-col justify-end">
-          <SpotifyWidget />
+        {/* Spotify Compact Player (rendered only when live Spotify data is available) */}
+        <div className={hasLiveSpotify ? 'md:col-span-4 lg:col-span-4 flex flex-col justify-end' : 'hidden'}>
+          <SpotifyWidget onAvailabilityChange={handleSpotifyAvailability} />
         </div>
 
-        {/* GitHub Heatmap Grid (4 cols) */}
-        <div className="md:col-span-4 lg:col-span-4">
+        {/* GitHub Heatmap Grid */}
+        <div className={hasLiveSpotify ? 'md:col-span-4 lg:col-span-4' : 'md:col-span-6 lg:col-span-6'}>
           <GithubHeatmap onClick={() => navigate('github')} />
         </div>
 

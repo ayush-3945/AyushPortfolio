@@ -7,6 +7,8 @@ const AVAILABLE_COMMANDS = [
   'whoami',
   'skills',
   'projects',
+  'education',
+  'resume',
   'github',
   'contact',
   'sudo hire-me',
@@ -197,8 +199,36 @@ Try 'sudo hire-me' for a developer easter egg!
     }
   };
 
+  const handleOpenResume = async (loadingId) => {
+    const resumePath = '/Ayush_Pandey_Resume.pdf';
+    try {
+      let res = await fetch(resumePath, { method: 'HEAD' });
+      if (res.status === 405) {
+        res = await fetch(resumePath);
+      }
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || contentType.toLowerCase().includes('text/html')) {
+        throw new Error('Resume not found');
+      }
+      window.open(resumePath, '_blank');
+      setOutputList((prev) => [
+        ...prev.filter((item) => !(item.type === 'loading' && item.id === loadingId)),
+        {
+          type: 'success',
+          text: `📄 Resume opened in new tab. Direct link: ${resumePath}`,
+          href: resumePath
+        }
+      ]);
+    } catch (err) {
+      setOutputList((prev) => [
+        ...prev.filter((item) => !(item.type === 'loading' && item.id === loadingId)),
+        { type: 'error', text: 'Resume not found' }
+      ]);
+    }
+  };
+
   const executeCommand = (cmdStr) => {
-    const parts = cmdStr.trim().split(' ');
+    const parts = cmdStr.trim().split(/\s+/);
     const cmd = parts[0].toLowerCase();
     const flag = parts[1]?.toLowerCase();
 
@@ -212,7 +242,9 @@ Try 'sudo hire-me' for a developer easter egg!
           data: [
             { cmd: 'whoami', desc: 'Display engineer identity, bio & university' },
             { cmd: 'skills [--all, --ai]', desc: 'Categorized engineering tech stack matrix' },
-            { cmd: 'projects [--top]', desc: 'Production builds (CoalDarpan, AI Agent, etc.)' },
+            { cmd: 'projects [--top]', desc: 'Selected projects (CoalDarpan, Aptly.AI, Cartify)' },
+            { cmd: 'education', desc: 'Academic background, internships & leadership' },
+            { cmd: 'resume', desc: 'Open my resume (PDF)' },
             { cmd: 'github [--stats]', desc: 'Commit metrics & real GitHub data summary' },
             { cmd: 'contact [--resume]', desc: 'Email address, socials, or open resume' },
             { cmd: 'sudo hire-me', desc: '🎉 Priority recruiter handshake easter egg' },
@@ -253,9 +285,40 @@ Try 'sudo hire-me' for a developer easter egg!
         newOutput.push({
           type: 'projects',
           flag,
-          projects
+          projects: flag === '--top' ? projects.slice(0, 2) : projects
         });
         break;
+
+      case 'education':
+        newOutput.push({
+          type: 'education',
+          items: [
+            {
+              institution: 'ABES Engineering College',
+              detail: 'B.Tech CSE',
+              period: '2024-2028'
+            },
+            {
+              institution: 'IBM PBEL',
+              detail: 'Web & Mobile Development Intern',
+              period: '2025'
+            },
+            {
+              institution: 'CodeChef ABESEC Chapter',
+              detail: 'PR & Outreach, Technical Community',
+              period: '2025-2026'
+            }
+          ]
+        });
+        break;
+
+      case 'resume': {
+        const loadingId = Date.now();
+        newOutput.push({ type: 'loading', id: loadingId, text: 'Checking resume file' });
+        setOutputList((prev) => [...prev, ...newOutput]);
+        handleOpenResume(loadingId);
+        return;
+      }
 
       case 'github': {
         // Show loading indicator first
@@ -263,57 +326,70 @@ Try 'sudo hire-me' for a developer easter egg!
         newOutput.push({ type: 'loading', id: loadingId, text: 'Fetching GitHub metrics' });
         setOutputList((prev) => [...prev, ...newOutput]);
 
-        // Simulate fetch with graceful fallback
-        setTimeout(() => {
-          setOutputList((prev) => {
-            const filtered = prev.filter((item) => !(item.type === 'loading' && item.id === loadingId));
-            try {
-              return [
-                ...filtered,
-                {
-                  type: 'github',
-                  profile: personal.github,
-                  totalCommits: '500+ across production repos',
-                  streak: 'Active 2026 developer streak',
-                  topRepos: [
-                    'ayush-3945/ai-smart-issue-routing (CoalDarpan PWA)',
-                    'ayush-3945/AI-Interview-Agent',
-                    'ayush-3945/AyushPortfolio'
-                  ]
-                }
-              ];
-            } catch (err) {
-              return [
-                ...filtered,
-                { type: 'info', text: 'Unable to fetch live stats right now — showing cached data.' },
-                {
-                  type: 'github',
-                  profile: personal.github,
-                  totalCommits: '500+ across production repos',
-                  streak: 'Active 2026 developer streak',
-                  topRepos: []
-                }
-              ];
+        (async () => {
+          const username = personal.github.split('/').filter(Boolean).pop();
+          try {
+            const [userRes, reposRes] = await Promise.all([
+              fetch(`https://api.github.com/users/${username}`),
+              fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`)
+            ]);
+
+            if (!userRes.ok || !reposRes.ok) {
+              throw new Error('GitHub API request failed');
             }
-          });
-        }, 600);
+
+            const userData = await userRes.json();
+            const reposData = await reposRes.json();
+            const totalStars = Array.isArray(reposData)
+              ? reposData.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0)
+              : 0;
+            const topRepos = Array.isArray(reposData)
+              ? reposData.slice(0, 3).map((repo) => ({
+                  name: repo.full_name,
+                  url: repo.html_url,
+                  language: repo.language,
+                  stars: repo.stargazers_count
+                }))
+              : [];
+
+            setOutputList((prev) => [
+              ...prev.filter((item) => !(item.type === 'loading' && item.id === loadingId)),
+              {
+                type: 'github',
+                flag,
+                username: userData.login,
+                profile: userData.html_url,
+                publicRepos: userData.public_repos,
+                followers: userData.followers,
+                following: userData.following,
+                totalStars,
+                topRepos
+              }
+            ]);
+          } catch (err) {
+            setOutputList((prev) => [
+              ...prev.filter((item) => !(item.type === 'loading' && item.id === loadingId)),
+              { type: 'error', text: 'GitHub data unavailable' }
+            ]);
+          }
+        })();
         return;
       }
 
       case 'contact':
-        if (flag === '--resume') {
-          window.open(personal.resumeUrl, '_blank');
-          newOutput.push({
-            type: 'success',
-            text: '📄 Resume opened in new tab. Direct link: ' + personal.resumeUrl
-          });
+        if (flag === '--resume' || flag === '[--resume]') {
+          const loadingId = Date.now();
+          newOutput.push({ type: 'loading', id: loadingId, text: 'Checking resume file' });
+          setOutputList((prev) => [...prev, ...newOutput]);
+          handleOpenResume(loadingId);
+          return;
         } else {
           newOutput.push({
             type: 'contact',
             email: personal.email,
             github: personal.github,
             linkedin: personal.linkedin,
-            twitter: personal.twitter
+            x: 'https://x.com/PandeyAyush2304'
           });
         }
         break;
@@ -406,7 +482,7 @@ Try 'sudo hire-me' for a developer easter egg!
       onClick={handleFocus}
       role="region"
       aria-label="Interactive Developer Terminal"
-      className="relative w-full h-[520px] bg-[#06090e] text-[#f8fafc] font-mono-code text-xs sm:text-sm p-4 overflow-y-auto select-text scrollbar-subtle"
+      className="relative w-full h-full flex-1 min-h-0 bg-[#06090e] text-[#f8fafc] font-mono-code text-xs sm:text-sm p-4 pb-6 overflow-y-auto select-text scrollbar-subtle"
       style={{ fontFamily: "'JetBrains Mono', monospace" }}
     >
       {/* 1. Matrix Canvas Layer - Subdued 15% opacity so text remains fully legible */}
@@ -507,19 +583,49 @@ Try 'sudo hire-me' for a developer easter egg!
 
             {item.type === 'projects' && (
               <div className="p-3.5 rounded-xl bg-[#06090e]/85 backdrop-blur-[2px] border border-white/[0.08] space-y-3 shadow-md">
-                <div className="text-[#FFC15E] font-bold">Featured Builds:</div>
-                {item.projects.map((p, pIdx) => (
-                  <div key={pIdx} className="pb-2 border-b border-white/[0.05] last:border-0 last:pb-0">
-                    <div className="flex items-center gap-2 font-bold text-white">
-                      <span>• {p.title}</span>
-                      <span className="text-[10px] text-[#F5A623]">({p.tags.join(', ')})</span>
+                <div className="text-[#FFC15E] font-bold">
+                  Selected Projects ({item.projects.length}):
+                </div>
+                {item.projects.map((p, pIdx) => {
+                  const stack = p.tags || p.techStack || [];
+                  const liveLink = p.live || p.liveUrl;
+                  return (
+                    <div key={pIdx} className="pb-2 border-b border-white/[0.05] last:border-0 last:pb-0">
+                      <div className="flex flex-wrap items-center gap-2 font-bold text-white">
+                        <span>• {p.title}</span>
+                        {stack.length > 0 && (
+                          <span className="text-[10px] text-[#F5A623]">({stack.join(', ')})</span>
+                        )}
+                      </div>
+                      <p className="text-white/70 text-[11px] mt-0.5">{p.description}</p>
+                      <div className="flex flex-wrap items-center gap-3 mt-1">
+                        {liveLink && (
+                          <a href={liveLink} target="_blank" rel="noreferrer" className="text-[#FFC15E] text-[11px] underline inline-block">
+                            Live: {liveLink} ↗
+                          </a>
+                        )}
+                        {p.githubUrl && (
+                          <a href={p.githubUrl} target="_blank" rel="noreferrer" className="text-white/60 hover:text-[#FFC15E] text-[11px] underline inline-block">
+                            GitHub ↗
+                          </a>
+                        )}
+                      </div>
                     </div>
-                    <p className="text-white/70 text-[11px] mt-0.5">{p.description}</p>
-                    {p.live && (
-                      <a href={p.live} target="_blank" rel="noreferrer" className="text-[#FFC15E] text-[11px] underline mt-1 inline-block">
-                        Live: {p.live} ↗
-                      </a>
-                    )}
+                  );
+                })}
+              </div>
+            )}
+
+            {item.type === 'education' && (
+              <div className="p-3.5 rounded-xl bg-[#06090e]/85 backdrop-blur-[2px] border border-white/[0.08] space-y-2 shadow-md">
+                <div className="text-[#FFC15E] font-bold">Education & Credentials:</div>
+                {item.items.map((edu, eIdx) => (
+                  <div key={eIdx} className="text-xs text-white/80 flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-white/[0.05] last:border-0 last:pb-0">
+                    <div>
+                      <span className="text-white font-semibold">{edu.institution}</span>
+                      <span className="text-white/50"> — {edu.detail}</span>
+                    </div>
+                    <span className="text-[#F5A623] text-[11px]">{edu.period}</span>
                   </div>
                 ))}
               </div>
@@ -527,9 +633,27 @@ Try 'sudo hire-me' for a developer easter egg!
 
             {item.type === 'github' && (
               <div className="p-3.5 rounded-xl bg-[#06090e]/85 backdrop-blur-[2px] border border-white/[0.08] space-y-2 shadow-md">
-                <div className="text-[#FFC15E] font-bold">GitHub Metrics:</div>
-                <div className="text-xs text-white/80">📊 {item.totalCommits}</div>
-                <div className="text-xs text-white/80">🔥 {item.streak}</div>
+                <div className="text-[#FFC15E] font-bold">GitHub API Metrics (@{item.username}):</div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-white/80">
+                  <div>📦 Public Repos: <span className="text-[#FFC15E] font-bold">{item.publicRepos}</span></div>
+                  <div>⭐ Total Stars: <span className="text-[#FFC15E] font-bold">{item.totalStars}</span></div>
+                  <div>👥 Followers: <span className="text-[#FFC15E] font-bold">{item.followers}</span></div>
+                  <div>🔁 Following: <span className="text-[#FFC15E] font-bold">{item.following}</span></div>
+                </div>
+                {item.topRepos?.length > 0 && (
+                  <div className="pt-1 border-t border-white/[0.05] space-y-1">
+                    <div className="text-[11px] text-white/50">Recently Updated Repositories:</div>
+                    {item.topRepos.map((repo, rIdx) => (
+                      <div key={rIdx} className="text-xs text-white/80 flex flex-wrap items-center gap-2">
+                        <a href={repo.url} target="_blank" rel="noreferrer" className="text-[#F5A623] underline">
+                          {repo.name} ↗
+                        </a>
+                        {repo.language && <span className="text-[10px] text-white/50">[{repo.language}]</span>}
+                        <span className="text-[10px] text-white/50">★ {repo.stars}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <div className="text-xs text-[#F5A623] underline">
                   <a href={item.profile} target="_blank" rel="noreferrer">{item.profile} ↗</a>
                 </div>
@@ -542,6 +666,7 @@ Try 'sudo hire-me' for a developer easter egg!
                 <div className="text-xs text-white/80">📧 Email: <a href={`mailto:${item.email}`} className="text-[#F5A623] underline">{item.email}</a></div>
                 <div className="text-xs text-white/80">💼 LinkedIn: <a href={item.linkedin} target="_blank" rel="noreferrer" className="text-[#F5A623] underline">{item.linkedin}</a></div>
                 <div className="text-xs text-white/80">🐙 GitHub: <a href={item.github} target="_blank" rel="noreferrer" className="text-[#F5A623] underline">{item.github}</a></div>
+                <div className="text-xs text-white/80">𝕏 X: <a href={item.x} target="_blank" rel="noreferrer" className="text-[#F5A623] underline">{item.x}</a></div>
               </div>
             )}
 
@@ -575,7 +700,14 @@ Try 'sudo hire-me' for a developer easter egg!
             )}
 
             {item.type === 'success' && (
-              <div className="text-emerald-400 text-xs">✅ {item.text}</div>
+              <div className="text-emerald-400 text-xs">
+                ✅ {item.text}{' '}
+                {item.href && (
+                  <a href={item.href} target="_blank" rel="noreferrer" className="underline text-[#FFC15E]">
+                    Open ↗
+                  </a>
+                )}
+              </div>
             )}
 
             {item.type === 'info' && (
