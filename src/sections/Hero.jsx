@@ -77,10 +77,11 @@ const Hero = () => {
             {/* Resume Button */}
             <a
               href="/Ayush_Pandey_Resume.pdf"
-              download="Ayush_Pandey_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-4 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-semibold shadow-md hover:scale-105 transition duration-300 flex items-center justify-center"
             >
-              Download Resume
+              View Resume
             </a>
           </motion.div>
         </div>

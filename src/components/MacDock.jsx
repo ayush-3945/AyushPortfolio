@@ -31,7 +31,7 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
     { id: 'stack', label: 'Tech Stack', icon: Cpu, action: () => handleItemClick('stack') },
     { id: 'experience', label: 'Experience', icon: Code2, action: () => handleItemClick('experience') },
     { id: 'article', label: 'Writing', icon: BookOpen, action: () => handleItemClick('article') },
-    { id: 'resume', label: 'Resume', icon: FileText, action: () => window.open(portfolioData.personal.resumeUrl, '_blank') },
+    { id: 'resume', label: 'View Resume', icon: FileText, href: portfolioData.personal.resumeUrl },
     { id: 'contact', label: 'Contact', icon: Mail, action: () => handleItemClick('contact') },
   ];
 
@@ -52,21 +52,21 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
           const isFront = openWindows[openWindows.length - 1] === item.id;
           const isActive = activeSection === item.id || isFront;
 
-          return (
-            <button
-              key={item.id}
-              onClick={item.action}
-              aria-label={item.label}
-              className={`group relative p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-2 hover:scale-125 focus-visible:-translate-y-2 focus-visible:scale-125 cursor-pointer flex flex-col items-center justify-center ${
-                isFront
-                  ? 'bg-[#F5A623]/25 text-[#FFC15E] border border-[#F5A623]/50 shadow-[0_0_15px_rgba(245,166,35,0.4)] scale-105'
-                  : isOpen
-                  ? 'bg-white/[0.12] text-white'
-                  : isActive
-                  ? 'bg-[#F5A623]/15 text-[#FFC15E]'
-                  : 'text-white/60 hover:text-white hover:bg-white/[0.06]'
-              }`}
-            >
+          const sharedProps = {
+            'aria-label': item.label,
+            className: `group relative p-2.5 rounded-xl transition-all duration-200 hover:-translate-y-2 hover:scale-125 focus-visible:-translate-y-2 focus-visible:scale-125 cursor-pointer flex flex-col items-center justify-center ${
+              isFront
+                ? 'bg-[#F5A623]/25 text-[#FFC15E] border border-[#F5A623]/50 shadow-[0_0_15px_rgba(245,166,35,0.4)] scale-105'
+                : isOpen
+                ? 'bg-white/[0.12] text-white'
+                : isActive
+                ? 'bg-[#F5A623]/15 text-[#FFC15E]'
+                : 'text-white/60 hover:text-white hover:bg-white/[0.06]'
+            }`
+          };
+
+          const content = (
+            <>
               <IconComponent size={19} strokeWidth={1.8} />
               
               {/* Tooltip */}
@@ -78,6 +78,30 @@ export default function MacDock({ openWindows = [], activeSection = 'hero', onTo
               {(isOpen || isActive) && (
                 <span className={`w-1.5 h-1.5 rounded-full absolute -bottom-1 ${isOpen ? 'bg-[#F5A623] shadow-[0_0_8px_#FFC15E] animate-pulse' : 'bg-white/40'}`}></span>
               )}
+            </>
+          );
+
+          if (item.href) {
+            return (
+              <a
+                key={item.id}
+                {...sharedProps}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {content}
+              </a>
+            );
+          }
+
+          return (
+            <button
+              key={item.id}
+              {...sharedProps}
+              onClick={item.action}
+            >
+              {content}
             </button>
           );
         })}

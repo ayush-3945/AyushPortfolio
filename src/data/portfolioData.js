@@ -10,7 +10,7 @@ export const portfolioData = {
     github: "https://github.com/ayush-3945",
     linkedin: "https://www.linkedin.com/in/ayush-kumar-pandey-a6880532b",
     twitter: "https://x.com/PandeyAyush2304",
-    resumeUrl: "/Ayush_CV.pdf"
+    resumeUrl: "/Ayush_Pandey_Resume.pdf"
   },
 
   songs: [

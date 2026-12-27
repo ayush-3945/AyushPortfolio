@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { ArrowDown, Mail, Download } from 'lucide-react';
+import { ArrowDown, Mail, ExternalLink } from 'lucide-react';
 import ayushPhoto from '../assets/ayush.jpeg';
 import { portfolioData } from '../data/portfolioData';
 import SpotifyWidget from './SpotifyWidget';
@@ -61,13 +61,12 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
 
             <a
               href="/Ayush_Pandey_Resume.pdf"
-              download="Ayush_Pandey_Resume.pdf"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="w-full min-[1200px]:w-auto px-4 sm:px-6 py-3.5 min-[1200px]:px-2.5 min-[1200px]:py-3 xl:px-3.5 2xl:px-5 rounded-xl bg-white/[0.05] border border-white/20 hover:border-[#F5A623]/50 text-white hover:text-[#FFC15E] font-extrabold text-xs min-[1200px]:text-[10px] xl:text-[11px] 2xl:text-xs tracking-wider min-[1200px]:tracking-wide 2xl:tracking-wider uppercase transition-all cursor-pointer flex items-center justify-center gap-2 min-[1200px]:gap-1.5 2xl:gap-2 whitespace-nowrap group"
             >
-              <Download size={14} className="shrink-0" />
-              <span>Download Resume</span>
+              <ExternalLink size={14} className="shrink-0" />
+              <span>View Resume</span>
             </a>
           </div>
         </div>

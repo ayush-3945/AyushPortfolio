@@ -29,11 +29,11 @@ export default function CommandPalette({ isOpen, onClose, onSelectAction }) {
       action: () => onSelectAction('terminal')
     },
     {
-      label: 'Download Resume',
+      label: 'View Resume',
       icon: '📄',
       category: 'Resume',
-      keywords: ['cv', 'resume', 'pdf', 'download'],
-      action: () => window.open(portfolioData.personal.resumeUrl, '_blank')
+      keywords: ['cv', 'resume', 'pdf', 'view'],
+      action: () => window.open(portfolioData.personal.resumeUrl, '_blank', 'noopener,noreferrer')
     },
     {
       label: 'Get in Touch',

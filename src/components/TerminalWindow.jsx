@@ -40,7 +40,8 @@ export default function TerminalWindow({ onOpenWindow, onClose }) {
   // 1. Matrix mode defaults to OFF
   const [matrixMode, setMatrixMode] = useState(false);
   
-  const bottomRef = useRef(null);
+  const terminalScrollRef = useRef(null);
+  const inputLineRef = useRef(null);
   const inputRef = useRef(null);
   const matrixCanvasRef = useRef(null);
 
@@ -85,13 +86,21 @@ Try 'sudo hire-me' for a developer easter egg!
     }
   }, []);
 
-  // Auto scroll to bottom
+  // Auto scroll to bottom so the active input line is always visible after command output
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const raf = requestAnimationFrame(() => {
+      if (terminalScrollRef.current) {
+        terminalScrollRef.current.scrollTop = terminalScrollRef.current.scrollHeight;
+      }
+      inputLineRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    });
+    return () => cancelAnimationFrame(raf);
   }, [outputList]);
 
-  // Keep input focused
-  const handleFocus = () => {
+  // Keep input focused when clicking anywhere in the terminal
+  const handleFocus = (e) => {
+    if (e?.target?.closest('a, button')) return;
+    if (window.getSelection()?.toString()) return;
     inputRef.current?.focus();
   };
 
@@ -210,12 +219,12 @@ Try 'sudo hire-me' for a developer easter egg!
       if (!res.ok || contentType.toLowerCase().includes('text/html')) {
         throw new Error('Resume not found');
       }
-      window.open(resumePath, '_blank');
+      window.open(resumePath, '_blank', 'noopener,noreferrer');
       setOutputList((prev) => [
         ...prev.filter((item) => !(item.type === 'loading' && item.id === loadingId)),
         {
           type: 'success',
-          text: `📄 Resume opened in new tab. Direct link: ${resumePath}`,
+          text: `📄 Resume opened in new tab (${resumePath})`,
           href: resumePath
         }
       ]);
@@ -244,9 +253,9 @@ Try 'sudo hire-me' for a developer easter egg!
             { cmd: 'skills [--all, --ai]', desc: 'Categorized engineering tech stack matrix' },
             { cmd: 'projects [--top]', desc: 'Selected projects (CoalDarpan, Aptly.AI, Cartify)' },
             { cmd: 'education', desc: 'Academic background, internships & leadership' },
-            { cmd: 'resume', desc: 'Open my resume (PDF)' },
+            { cmd: 'resume', desc: 'View my resume (PDF)' },
             { cmd: 'github [--stats]', desc: 'Commit metrics & real GitHub data summary' },
-            { cmd: 'contact [--resume]', desc: 'Email address, socials, or open resume' },
+            { cmd: 'contact [--resume]', desc: 'Email address, socials, or view resume' },
             { cmd: 'sudo hire-me', desc: '🎉 Priority recruiter handshake easter egg' },
             { cmd: 'matrix', desc: 'Toggle cyber matrix code rain background' },
             { cmd: 'theme', desc: 'Display active aesthetic color tokens' },
@@ -479,10 +488,11 @@ Try 'sudo hire-me' for a developer easter egg!
 
   return (
     <div
+      ref={terminalScrollRef}
       onClick={handleFocus}
       role="region"
       aria-label="Interactive Developer Terminal"
-      className="relative w-full h-full flex-1 min-h-0 bg-[#06090e] text-[#f8fafc] font-mono-code text-xs sm:text-sm p-4 pb-6 overflow-y-auto select-text scrollbar-subtle"
+      className="relative w-full h-full flex-1 min-h-0 bg-[#06090e] text-[#f8fafc] font-mono-code text-xs sm:text-sm p-4 pb-32 overflow-y-auto select-text scrollbar-subtle cursor-text"
       style={{ fontFamily: "'JetBrains Mono', monospace" }}
     >
       {/* 1. Matrix Canvas Layer - Subdued 15% opacity so text remains fully legible */}
@@ -703,8 +713,8 @@ Try 'sudo hire-me' for a developer easter egg!
               <div className="text-emerald-400 text-xs">
                 ✅ {item.text}{' '}
                 {item.href && (
-                  <a href={item.href} target="_blank" rel="noreferrer" className="underline text-[#FFC15E]">
-                    Open ↗
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className="underline text-[#FFC15E]">
+                    View Resume ↗
                   </a>
                 )}
               </div>
@@ -717,7 +727,7 @@ Try 'sudo hire-me' for a developer easter egg!
         ))}
 
         {/* 4. Live Accessible Input Line */}
-        <div className="flex items-center gap-2 pt-2">
+        <div ref={inputLineRef} className="flex items-center gap-2 pt-2 scroll-mb-32">
           <label htmlFor="terminal-command-input" className="sr-only">
             Terminal command line input. Type help to view available commands.
           </label>
@@ -740,8 +750,6 @@ Try 'sudo hire-me' for a developer easter egg!
             Type help to view available commands, or sudo hire-me for priority recruiter handshake.
           </span>
         </div>
-
-        <div ref={bottomRef} />
       </div>
     </div>
   );
