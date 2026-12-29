@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { ArrowDown, Mail, ExternalLink } from 'lucide-react';
-import ayushPhoto from '../assets/ayush.jpeg';
+import ayushPhoto from '../assets/ayush-anime.jpg';
 import { portfolioData } from '../data/portfolioData';
 import SpotifyWidget from './SpotifyWidget';
 import GithubHeatmap from './GithubHeatmap';
@@ -19,10 +19,10 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
 
   return (
     <div id="hero" className="w-full max-w-[1580px] mx-auto px-4 sm:px-8 md:px-12 py-6 md:py-10 space-y-8">
-      
+
       {/* 1. TOP ROW: [Title & Intro (Left)] + [Anime Manga Avatar (Center)] + [Status & Quote (Right)] */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        
+
         {/* Left Column: Big Title & Bio (5 cols on lg) */}
         <div className="lg:col-span-5 flex flex-col justify-between space-y-6 pt-2">
           <div>
@@ -74,11 +74,11 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
         {/* Center Column: Vibrant Personal Portrait with Amber Gold Glow Frame (4 cols on lg) */}
         <div className="lg:col-span-4 flex justify-center items-center">
           <div className="relative w-full max-w-[360px] aspect-square rounded-2xl overflow-hidden border border-[#F5A623]/30 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_35px_rgba(245,166,35,0.2)] bg-[#070b10] group">
-            {/* Real Color Portrait */}
+            {/* Anime-Styled Portrait */}
             <img
               src={ayushPhoto}
               alt="Ayush Pandey"
-              className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 brightness-105 contrast-110"
+              className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
               style={{ objectPosition: 'center 15%' }}
             />
             {/* Ambient Amber Bottom Gradient */}
@@ -101,7 +101,7 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
 
       {/* 2. BOTTOM ROW: [Latest Writing] + [Spotify Player (only when live)] + [GitHub Heatmap] */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch pt-2">
-        
+
         {/* Latest Writing */}
         <div className={hasLiveSpotify ? 'md:col-span-4 lg:col-span-4' : 'md:col-span-6 lg:col-span-6'}>
           <LatestWritingCard onArticleClick={() => navigate('article')} />
