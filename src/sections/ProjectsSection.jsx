@@ -38,11 +38,11 @@ export default function ProjectsSection() {
                   COAL MINING COMPLIANCE PWA
                 </span>
               </div>
-              <span className="text-xs font-mono-code text-white/40 font-semibold">2026 • GOVERNANCE PWA</span>
+              <span className="text-xs font-mono-code text-white/40 font-semibold">Team project (The Bootloaders) · My part: Gemini triage, Socket.io alerts, offline sync, JWT/RBAC · Live</span>
             </div>
 
             <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-4xl">
-              Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: I built the AI triage, real-time alerts, offline sync and auth.
+              AI-assisted compliance and incident reporting PWA for coal mining operations.
             </p>
 
             {/* Architecture Metrics Grid */}
@@ -67,7 +67,7 @@ export default function ProjectsSection() {
 
             {/* Tech Stack Pills */}
             <div className="flex flex-wrap gap-2 pt-1">
-              {['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Tailwind CSS', 'Google Gemini', 'JWT', 'PWA'].map((tech, i) => (
+              {['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Gemini'].map((tech, i) => (
                 <span
                   key={i}
                   className="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/70 text-xs font-mono-code hover:border-[#F5A623]/40 transition-colors"
@@ -118,11 +118,11 @@ export default function ProjectsSection() {
                   AI-ASSISTED ATS
                 </span>
               </div>
-              <span className="text-xs font-mono-code text-white/40 font-semibold">2026 • AI PLATFORM</span>
+              <span className="text-xs font-mono-code text-white/40 font-semibold">Solo build · Live · Falls back to a labeled keyword matcher if the AI is unavailable</span>
             </div>
 
             <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-4xl">
-              Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.
+              Skill-based ATS that scores candidates on skills, experience, domain and education, and shows what to improve.
             </p>
 
             {/* Architecture Metrics Grid */}
@@ -147,7 +147,7 @@ export default function ProjectsSection() {
 
             {/* Tech Stack Pills */}
             <div className="flex flex-wrap gap-2 pt-1">
-              {['React 19', 'Node.js', 'Express', 'MongoDB', 'Gemini 2.5 Flash API', 'JWT', 'Vanilla CSS'].map((tech, i) => (
+              {['React 19', 'Vite', 'Node.js', 'Express 5', 'MongoDB Atlas', 'Gemini 2.5 Flash'].map((tech, i) => (
                 <span
                   key={i}
                   className="px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white/70 text-xs font-mono-code hover:border-[#F5A623]/40 transition-colors"
@@ -195,16 +195,16 @@ export default function ProjectsSection() {
                   E-COMMERCE · MERN
                 </span>
               </div>
-              <span className="text-xs font-mono-code text-white/40 font-semibold">2026</span>
+              <span className="text-xs font-mono-code text-white/40 font-semibold">Solo build · Live · 520+ seeded products</span>
             </div>
 
             <p className="text-white/70 text-sm sm:text-[15px] leading-relaxed max-w-3xl">
-              Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.
+              Full-stack MERN e-commerce store with OTP login, coupons, PDF invoices and an admin analytics dashboard.
             </p>
 
             {/* Tech Tags */}
             <div className="flex flex-wrap gap-2 pt-1">
-              {['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'JWT', 'MUI'].map((t, i) => (
+              {['React', 'Redux Toolkit', 'MUI', 'Node.js', 'Express', 'MongoDB'].map((t, i) => (
                 <span key={i} className="text-xs font-mono-code px-3 py-1.5 rounded-xl bg-white/[0.04] text-white/70 border border-white/[0.08]">
                   {t}
                 </span>

@@ -62,7 +62,7 @@ export default function TerminalWindow({ onOpenWindow, onClose }) {
 ██║  ██║   ██║   ╚██████╔╝███████║██║  ██║
 ╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚══════╝╚═╝  ╚═╝
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚡ AYUSH PANDEY // FULL STACK & AI SYSTEMS
+⚡ AYUSH KUMAR PANDEY // FULL STACK DEVELOPER
 Type 'help' to view available commands.
 Try 'sudo hire-me' for a developer easter egg!
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
@@ -270,11 +270,11 @@ Try 'sudo hire-me' for a developer easter egg!
         newOutput.push({
           type: 'whoami',
           name: personal.name,
-          role: personal.title,
+          role: personal.role,
           university: 'ABES Engineering College, Ghaziabad (3rd Year CSE)',
-          bio: personal.bio,
+          bio: personal.tagline,
           location: personal.location,
-          status: '⚡ Available for Full Stack, Frontend & AI Engineering roles'
+          status: '⚡ Open to SDE internships'
         });
         break;
 
@@ -309,7 +309,7 @@ Try 'sudo hire-me' for a developer easter egg!
             },
             {
               institution: 'IBM PBEL',
-              detail: 'Web & Mobile Development Intern',
+              detail: 'Web & Mobile Development [Virtual internship / Training program]',
               period: '2025'
             },
             {

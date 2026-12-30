@@ -111,7 +111,7 @@ export default function StackSection() {
         <div>
           <div className="flex items-center gap-2 text-xs font-mono-code text-[#F5A623] uppercase tracking-widest mb-1.5 font-bold">
             <span className="w-2 h-2 rounded-full bg-[#F5A623] shadow-[0_0_8px_#FFC15E]"></span>
-            <span>ENGINEERING ARSENAL</span>
+            <span>TECH STACK</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
             Tech <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F5A623] via-[#FFC15E] to-amber-200">Stack & Matrix</span>
@@ -144,8 +144,8 @@ export default function StackSection() {
             </div>
 
             <div className="flex items-center justify-between text-[10px] font-mono-code text-white/30 pt-3 border-t border-white/[0.05]">
-              <span>PROD GRADE</span>
-              <span className="text-[#F5A623] font-bold">ACTIVE ↗</span>
+              <span>Tech Stack</span>
+              <span className="text-[#F5A623] font-bold">In Stack ↗</span>
             </div>
           </div>
         ))}

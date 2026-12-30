@@ -106,8 +106,7 @@ export default function CoalDarpanVisualizer() {
       setCompletedNodes([0, 1, 2, 3]);
       setShowAlerts(true);
       setPacketPosition(-1);
-      const fakeLatency = Math.floor(Math.random() * (450 - 280 + 1)) + 280;
-      setLatency(fakeLatency);
+      setLatency(true);
     }, 3600);
 
     // Stage 5: Reset button after showing results
@@ -267,12 +266,12 @@ export default function CoalDarpanVisualizer() {
               ))}
             </div>
 
-            {/* Latency Readout */}
+            {/* Completion Status */}
             {latency && (
               <div className="text-center mt-5 animate-[alertFadeIn_0.5s_ease-out_0.5s_both]">
                 <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono-code text-xs font-bold">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.6)]"></span>
-                  Resolved in {latency}ms
+                  Simulation complete
                 </span>
               </div>
             )}

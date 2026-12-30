@@ -31,13 +31,13 @@ export default function HeroBento({ onOpenWindow, onScrollTo }) {
             </h1>
 
             <div className="text-[11px] sm:text-xs font-mono-code text-white/50 tracking-[0.25em] uppercase mb-6 flex items-center gap-2">
-              <span>FULL STACK</span>
-              <span className="text-white/20">/</span>
-              <span>AI SYSTEMS ENGINEER</span>
+              <span>FULL STACK DEVELOPER</span>
+              <span className="text-white/20">·</span>
+              <span>OPEN TO SDE INTERNSHIPS</span>
             </div>
 
             <p className="text-white/70 text-sm sm:text-[15px] leading-relaxed max-w-lg font-normal">
-              I specialize in architecting autonomous AI incident engines and real-time distributed web systems, while building interactive frontends. My focus is on creating end-to-end digital experiences that are robust, performant, and completely timeless.
+              Hi, I'm Ayush. B.Tech CSE student at ABES Engineering College. I build full-stack web apps with React, Node and MongoDB, and add AI where it actually helps.
             </p>
           </div>
 

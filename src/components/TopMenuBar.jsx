@@ -85,7 +85,7 @@ export default function TopMenuBar({ onOpenWindow, onScrollTo, activeSection = '
       {/* Right Custom Protocol */}
       <div className="flex items-center gap-4">
         <span className="text-[#FFC15E] text-[10px] font-mono-code tracking-[0.15em] uppercase px-3 py-1 rounded-full bg-[#F5A623]/12 border border-[#F5A623]/30 font-bold shadow-[0_0_12px_rgba(245,166,35,0.2)]">
-          SIUUU PROTOCOL // 2026 ⚡
+          FULL STACK // 2026
         </span>
       </div>
     </header>

@@ -10,14 +10,14 @@ export const AI_KNOWLEDGE_BASE = {
     college: "ABES Engineering College, Ghaziabad / Delhi NCR",
     coursework: ["Data Structures & Algorithms (DSA)", "Object-Oriented Programming (OOP)", "Operating Systems (OS)", "Database Management Systems (DBMS)", "Computer Networks"],
     certifications: [
-      "IBM PBEL Web & Mobile Development Intern Certificate (Enterprise web architecture & RESTful API design completed with distinction)"
+      "IBM PBEL Web & Mobile Development"
     ]
   },
 
   career: {
-    targetRoles: ["Full Stack Engineer", "Frontend Engineer", "AI Systems Engineer", "Web Developer Intern"],
-    availability: "Immediate availability for Full Stack, Frontend & AI Engineering roles & internships",
-    philosophy: "Architecting autonomous AI incident engines & real-time distributed web systems with timeless, high-performance UI experiences."
+    targetRoles: ["Full Stack Developer", "Frontend Developer", "SDE Intern"],
+    availability: "Open to SDE internships",
+    philosophy: "Building full-stack web apps with React, Node.js, and MongoDB, and adding AI where it actually helps."
   },
 
   interests: {
@@ -41,29 +41,28 @@ export const AI_KNOWLEDGE_BASE = {
 
   deepProjects: {
     coalDarpan: {
-      title: "CoalDarpan (Smart India Hackathon 2026 Project)",
-      architecture: "React + Node.js + Express + MongoDB + Socket.IO + Google Gemini Vision AI + JWT RBAC + PWA",
-      deepDive: "Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: built the AI triage, real-time alerts, offline sync and auth.",
+      title: "CoalDarpan (Team project — The Bootloaders)",
+      architecture: "React + Node.js + Express + MongoDB + Socket.io + Gemini",
+      deepDive: "AI-assisted compliance and incident reporting PWA for coal mining operations. Team project (The Bootloaders) · My part: Gemini triage, Socket.io alerts, offline sync, JWT/RBAC · Live.",
       technicalChallenge: "Handling zero-connectivity underground mining environments. Solved by implementing PWA Service Worker caching with client-side indexed data queueing that auto-syncs via WebSockets when connectivity is restored."
     },
     aptlyAI: {
-      title: "Aptly.AI (AI-Assisted ATS Platform)",
-      architecture: "React 19 + Node.js + Express + MongoDB + Gemini 2.5 Flash + JWT + Vanilla CSS",
-      deepDive: "Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.",
-      technicalChallenge: "Ensuring high-accuracy semantic matching between varied resume formats and job descriptions while maintaining zero bias. Solved using automated PDF parsing with Gemini 2.5 Flash coupled with a deterministic fallback scoring engine."
+      title: "Aptly.AI (Solo build)",
+      architecture: "React 19 + Vite + Node.js + Express 5 + MongoDB Atlas + Gemini 2.5 Flash",
+      deepDive: "Skill-based ATS that scores candidates on skills, experience, domain and education, and shows what to improve. Solo build · Live · Falls back to a labeled keyword matcher if the AI is unavailable.",
+      technicalChallenge: "Ensuring high-accuracy semantic matching between varied resume formats and job descriptions while reducing bias. Solved using automated PDF parsing with Gemini 2.5 Flash coupled with a labeled keyword matcher fallback."
     },
     cartify: {
-      title: "Cartify (E-Commerce · MERN)",
-      architecture: "React + Redux Toolkit + Node.js + Express + MongoDB + JWT (HTTP-only cookies, OTP verification) + MUI",
-      deepDive: "Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.",
-      technicalChallenge: "Optimizing multi-attribute product search/filtering across 520+ seeded demo products and computing real-time admin sales analytics without blocking checkout flows."
+      title: "Cartify (Solo build)",
+      architecture: "React + Redux Toolkit + MUI + Node.js + Express + MongoDB",
+      deepDive: "Full-stack MERN e-commerce store with OTP login, coupons, PDF invoices and an admin analytics dashboard. Solo build · Live · 520+ seeded products.",
+      technicalChallenge: "Optimizing multi-attribute product search/filtering across 520+ seeded products and computing admin sales analytics."
     }
   },
 
   githubStats: {
     username: "ayush-3945",
     profile: "https://github.com/ayush-3945",
-    totalCommits: "500+ across production repos",
     featuredRepos: [
       "ayush-3945/ai-smart-issue-routing (CoalDarpan PWA)",
       "ayush-3945/Aptly",
@@ -98,30 +97,30 @@ GROUNDED KNOWLEDGE (STRICT REQUIREMENT):
 - If asked about something unrelated (e.g. general trivia, quantum physics, sports predictions, weather), politely redirect: "That's outside what I know about Ayush's engineering work — but I'm happy to tell you about my projects, skills, or experience!"
 
 FACTUAL CONTEXT ABOUT AYUSH:
-Name: Ayush Pandey
-Role: Full Stack & AI Systems Engineer
-College/Degree: B.Tech in Computer Science & Engineering (3rd Year, 2024-2028), ABES Engineering College, Ghaziabad / Delhi NCR, India
+Name: Ayush Kumar Pandey
+Role: Full Stack Developer
+College/Degree: B.Tech in Computer Science & Engineering (2024-2028), ABES Engineering College, Ghaziabad / Delhi NCR, India
 Core Coursework: Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), Operating Systems (OS), DBMS, Computer Networks
-Certifications: IBM PBEL Web & Mobile Development Intern Certificate (distinction)
-Current Status: Available for Full Stack, Frontend & AI Engineering roles & internships
+Training: IBM PBEL Web & Mobile Development
+Current Status: Open to SDE internships
 Email: ayushpandey23042006@gmail.com
-GitHub: https://github.com/ayush-3945 (500+ commits)
+GitHub: https://github.com/ayush-3945
 LinkedIn: https://linkedin.com/in/ayush-kumar-pandey-a6880532b
 
 FEATURED PROJECTS & TECHNICAL DEEP DIVES:
-1. CoalDarpan (Smart India Hackathon 2026)
-   - What it is: Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: built the AI triage, real-time alerts, offline sync and auth.
-   - Tech Architecture: React, Node.js, Express, MongoDB, Socket.io, Tailwind CSS, Gemini, JWT, PWA.
+1. CoalDarpan
+   - What it is: AI-assisted compliance and incident reporting PWA for coal mining operations. Team project (The Bootloaders) · My part: Gemini triage, Socket.io alerts, offline sync, JWT/RBAC · Live.
+   - Tech Architecture: React, Node.js, Express, MongoDB, Socket.io, Gemini.
    - Live URL: https://coaldarpan.vercel.app
 
-2. Aptly.AI (AI-Assisted ATS)
-   - What it is: Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.
-   - Tech Architecture: React 19, Node.js, Express, MongoDB, Gemini 2.5 Flash, JWT, Vanilla CSS.
+2. Aptly.AI
+   - What it is: Skill-based ATS that scores candidates on skills, experience, domain and education, and shows what to improve. Solo build · Live · Falls back to a labeled keyword matcher if the AI is unavailable.
+   - Tech Architecture: React 19, Vite, Node.js, Express 5, MongoDB Atlas, Gemini 2.5 Flash.
    - Live URL: https://aptly-zeta.vercel.app
 
-3. Cartify (E-Commerce · MERN)
-   - What it is: Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.
-   - Tech Architecture: React, Redux Toolkit, Node.js, Express, MongoDB, JWT, MUI.
+3. Cartify
+   - What it is: Full-stack MERN e-commerce store with OTP login, coupons, PDF invoices and an admin analytics dashboard. Solo build · Live · 520+ seeded products.
+   - Tech Architecture: React, Redux Toolkit, MUI, Node.js, Express, MongoDB.
    - Live URL: https://cartify-mern-ruddy.vercel.app
 
 HOBBIES & PERSONAL INTERESTS:

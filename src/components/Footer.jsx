@@ -83,8 +83,7 @@ export default function Footer({ onScrollTo, onToggleWindow }) {
               </span>
             </div>
             <p className="text-white/50 text-sm sm:text-base font-mono-code max-w-sm leading-relaxed">
-              Backend & Systems Engineering.<br/>
-              Building fast, reliable systems and shipping production-grade products.
+              Ayush Kumar Pandey, full-stack developer. React, Node.js, MongoDB. Projects: CoalDarpan, Aptly.AI, Cartify.
             </p>
             <div className="flex items-center gap-2.5 text-xs sm:text-sm font-mono-code text-white/70">
               <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
@@ -169,7 +168,7 @@ export default function Footer({ onScrollTo, onToggleWindow }) {
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="font-mono-code text-xs text-white/40 flex items-center gap-2">
             <span className="text-[#F5A623] font-bold">ayush@portfolio:~$</span>
-            <span>echo "© 2026 Ayush Pandey"</span>
+            <span>echo "© 2026 Ayush Kumar Pandey"</span>
           </div>
           <div className="font-mono-code text-[10px] text-white/30 tracking-widest uppercase">
             built with react · vite · tailwind

@@ -1,10 +1,10 @@
 export const portfolioData = {
   personal: {
     name: "Ayush Pandey",
-    role: "Full Stack & AI Systems Engineer",
-    tagline: "I specialize in architecting autonomous AI incident engines and real-time distributed web systems, while building interactive frontends. My focus is on creating end-to-end digital experiences that are robust, performant, and completely timeless.",
+    role: "Full Stack Developer",
+    tagline: "Hi, I'm Ayush. B.Tech CSE student at ABES Engineering College. I build full-stack web apps with React, Node and MongoDB, and add AI where it actually helps.",
     location: "Ghaziabad / Delhi NCR, India",
-    status: "Available for new opportunities",
+    status: "Open to SDE internships",
     email: "ayushpandey23042006@gmail.com",
     web3FormsKey: "731fe9d4-4680-4740-98c3-132ccd3d28ed",
     github: "https://github.com/ayush-3945",
@@ -69,13 +69,13 @@ export const portfolioData = {
       id: "coal-darpan",
       icon: "🏛️",
       title: "CoalDarpan",
-      subtitle: "Smart Issue Routing PWA",
+      subtitle: "Team project (The Bootloaders) · My part: Gemini triage, Socket.io alerts, offline sync, JWT/RBAC · Live",
       badge: "COAL MINING COMPLIANCE PWA",
       year: "2026",
       featured: true,
       image: "", // Optional screenshot path, e.g. "./projects/coaldarpan.png"
-      description: "Offline-first PWA that digitizes statutory compliance and hazard reporting for Indian coal mines. Gemini triages field reports, alerts reach the command center in real time over WebSockets, and access is role-based (JWT). Team project: I built the AI triage, real-time alerts, offline sync and auth.",
-      techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Tailwind CSS", "Gemini", "JWT", "PWA"],
+      description: "AI-assisted compliance and incident reporting PWA for coal mining operations. Team project (The Bootloaders) · My part: Gemini triage, Socket.io alerts, offline sync, JWT/RBAC · Live",
+      techStack: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Gemini"],
       liveUrl: "https://coaldarpan.vercel.app",
       githubUrl: "https://github.com/ayush-3945/ai-smart-issue-routing"
     },
@@ -83,13 +83,13 @@ export const portfolioData = {
       id: "aptly-ai",
       icon: "⚡",
       title: "Aptly.AI",
-      subtitle: "Clinical Talent Intelligence & ATS Platform",
+      subtitle: "Solo build · Live · Falls back to a labeled keyword matcher if the AI is unavailable",
       badge: "AI-ASSISTED ATS",
       year: "2026",
       featured: true,
       image: "", // Optional screenshot path, e.g. "./projects/aptly.png"
-      description: "Applicant tracking system where Gemini 2.5 Flash scores resumes against jobs on skills, experience, domain and education. Falls back to a keyword matcher and labels the result. Includes a recruiter Kanban pipeline and JD quality checks with inclusivity warnings.",
-      techStack: ["React 19", "Node.js", "Express", "MongoDB", "Gemini 2.5 Flash", "JWT", "Vanilla CSS"],
+      description: "Skill-based ATS that scores candidates on skills, experience, domain and education, and shows what to improve. Solo build · Live · Falls back to a labeled keyword matcher if the AI is unavailable.",
+      techStack: ["React 19", "Vite", "Node.js", "Express 5", "MongoDB Atlas", "Gemini 2.5 Flash"],
       liveUrl: "https://aptly-zeta.vercel.app",
       githubUrl: "https://github.com/ayush-3945/Aptly"
     },
@@ -97,13 +97,13 @@ export const portfolioData = {
       id: "cartify",
       icon: "🛍️",
       title: "Cartify",
-      subtitle: "Full-Stack MERN E-Commerce Platform",
+      subtitle: "Solo build · Live · 520+ seeded products",
       badge: "E-COMMERCE · MERN",
       year: "2026",
       featured: true,
       image: "", // Optional screenshot path, e.g. "./projects/cartify.png"
-      description: "Full-stack e-commerce app with JWT auth (HTTP-only cookies, OTP verification), product search and filters, Redux cart and wishlist, coupon codes, PDF invoices and an admin dashboard with sales analytics. 520+ seeded demo products.",
-      techStack: ["React", "Redux Toolkit", "Node.js", "Express", "MongoDB", "JWT", "MUI"],
+      description: "Full-stack MERN e-commerce store with OTP login, coupons, PDF invoices and an admin analytics dashboard. Solo build · Live · 520+ seeded products.",
+      techStack: ["React", "Redux Toolkit", "MUI", "Node.js", "Express", "MongoDB"],
       liveUrl: "https://cartify-mern-ruddy.vercel.app",
       githubUrl: "https://github.com/ayush-3945/cartify-mern"
     }

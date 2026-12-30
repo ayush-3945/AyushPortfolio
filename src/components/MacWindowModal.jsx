@@ -9,7 +9,7 @@ export default function MacWindowModal({ activeWindow, onClose, onSwitchWindow }
   const [contactLoading, setContactLoading] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  // Interactive Live Simulator for Dispatch OS
+  // Interactive Live Simulator for CoalDarpan
   const [simTitle, setSimTitle] = useState('VPN tunnel failing on prod servers');
   const [simDesc, setSimDesc] = useState('Production node cluster lost SSL handshake');
   const [simResult, setSimResult] = useState(null);
@@ -254,18 +254,18 @@ export default function MacWindowModal({ activeWindow, onClose, onSwitchWindow }
               <div className="space-y-8 relative">
                 {/* Faint Background Watermark */}
                 <div className="absolute right-4 bottom-0 text-white/[0.02] text-8xl font-black font-mono-code select-none pointer-events-none">
-                  ARSENAL
+                  TECH STACK
                 </div>
 
                 {/* Section Title Header */}
                 <div className="border-b border-white/[0.08] pb-4">
                   <div className="flex items-center gap-3">
                     <h2 className="text-3xl font-black tracking-tight text-white uppercase">
-                      ARSENAL
+                      TECH STACK
                     </h2>
                     <span className="text-white/20 text-lg">|</span>
                     <span className="text-xs font-mono-code text-white/50 tracking-widest uppercase">
-                      TECH STACK // 01
+                      CORE TECHNOLOGIES // 01
                     </span>
                   </div>
                 </div>

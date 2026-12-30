@@ -16,7 +16,7 @@ const FloatingAI = () => {
   const lower = userText.toLowerCase();
 
   if (lower.includes("resume"))
-    return "You can download my resume from the hero section 📄";
+    return "You can view my resume from the hero section 📄";
 
   if (lower.includes("project"))
     return "I have built multiple projects like Tic Tac Toe, Rock Paper Scissors and more. Check the Projects section 💼";
